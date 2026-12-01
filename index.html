@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cayla Photo Gacha · Photocard Atelier</title>
+<script>
+try {
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('gacha_theme') === 'dark' ? 'dark' : 'light');
+} catch (e) {
+  document.documentElement.setAttribute('data-theme', 'light');
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Mali:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fcf7f2;
+  --paper-dot: #ead9ce;
+  --card-bg: #fffdfa;
+  --surface: #f7ede4;
+  --line: #e4cfc2;
+  --line-strong: #d4b5a4;
+  --ink: #4a353b;
+  --muted: #8a6f77;
+  --berry: #e56b8f;
+  --berry-dark: #cc4f75;
+  --berry-soft: #fdebf0;
+  --butter: #f6c453;
+  --sage: #5bb396;
+  --sage-soft: #e6f6f0;
+  --lav: #9f85e8;
+  --shadow: 0 8px 0 #ead8cc, 0 14px 28px rgba(92, 55, 66, 0.08);
+  --trail-0: #eb7aa0;
+  --trail-1: #b18cf0;
+  --trail-2: #f4b961;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #19131f;
+  --paper-dot: #2d2238;
+  --card-bg: #241c2c;
+  --surface: #2f243a;
+  --line: #443554;
+  --line-strong: #5c4770;
+  --ink: #f8edf2;
+  --muted: #bba7b8;
+  --berry: #f27ea1;
+  --berry-dark: #ff99b8;
+  --berry-soft: #3b2435;
+  --butter: #ffd166;
+  --sage: #6ad3b0;
+  --sage-soft: #1d3832;
+  --lav: #b79eff;
+  --shadow: 0 8px 0 #120d17, 0 16px 32px rgba(0, 0, 0, 0.36);
+  --trail-0: #ff9ebb;
+  --trail-1: #cab5ff;
+  --trail-2: #ffe08a;
+}
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+body {
+  font-family: 'Anuphan', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--paper-dot) 1.35px, transparent 1.35px);
+  background-size: 20px 20px;
+}
+.font-hand { font-family: 'Mali', cursive; }
+.font-num { font-family: 'Nunito', 'Anuphan', sans-serif; }
+
+/* Scrapbook Panels & Washi Tape */
+.scrap-panel {
+  position: relative;
+  background: var(--card-bg);
+  border: 2px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.washi {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 96px;
+  height: 22px;
+  border-radius: 3px;
+  opacity: 0.88;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(229,107,143,.28) 0 8px, rgba(255,255,255,.65) 8px 16px);
+  border: 1px dashed rgba(229,107,143,.45);
+  box-shadow: 0 2px 6px rgba(74,53,59,.08);
+}
+[data-theme="dark"] .washi {
+  background: repeating-linear-gradient(45deg, rgba(242,126,161,.35) 0 8px, rgba(60,44,74,.75) 8px 16px);
+}
+
+/* Wax Seal Brand */
+.wax-seal {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ff9ebb, #e56b8f 58%, #be466b);
+  color: #fff;
+  font-family: 'Mali', cursive;
+  font-weight: 700;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #ffdbe6;
+  box-shadow: 0 4px 0 #b33f62, 0 6px 14px rgba(229,107,143,.32);
+  cursor: pointer;
+  transition: transform .18s;
+}
+.wax-seal:hover { transform: translateY(-2px) rotate(-4deg); }
+.wax-seal > span { position: absolute; right: 3px; top: 2px; font-size: .65rem; }
+
+/* Inputs & Buttons */
+.field {
+  width: 100%;
+  padding: .78rem 1rem;
+  border-radius: .95rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field:focus { border-color: var(--berry); box-shadow: 0 0 0 3px rgba(229,107,143,.18); }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.btn-berry {
+  background: var(--berry);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 2px solid #c94b71;
+  box-shadow: 0 4px 0 #b83f64;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.btn-berry:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 5px 0 #b83f64; }
+.btn-berry:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #b83f64; }
+.btn-berry:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .6rem 1rem;
+  border-radius: .9rem;
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+  transition: transform .15s, border-color .15s, background .15s;
+}
+.btn-cream:hover:not(:disabled) { border-color: var(--berry); background: var(--berry-soft); transform: translateY(-1px); }
+.btn-cream:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.btn-cream:disabled { opacity: .5; cursor: not-allowed; }
+
+.icon-pill {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--card-bg);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  transition: transform .18s, border-color .18s, background .18s;
+}
+.icon-pill:hover { border-color: var(--berry); background: var(--berry-soft); }
+.spin svg { animation: spin .8s linear infinite !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Binder Tabs */
+.binder-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .62rem 1.15rem;
+  border-radius: 1rem 1rem .6rem .6rem;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  transition: all .18s;
+  white-space: nowrap;
+}
+.binder-tab:hover { color: var(--berry); border-color: var(--berry); }
+.binder-tab.on {
+  background: var(--berry);
+  border-color: #c2486d;
+  color: #fff;
+  box-shadow: 0 4px 0 #b53d61;
+  transform: translateY(-2px);
+}
+
+/* Perforated Token Ticket */
+.token-ticket {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .65rem 1.1rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--berry-soft), var(--card-bg));
+  border: 2px dashed var(--berry);
+}
+
+/* Avatar Milestone Frames */
+.avatar-wrap {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  background: var(--berry-soft);
+  color: var(--berry-dark);
+  border: 3px solid var(--line-strong);
+}
+.avatar-wrap .frame-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  font-size: .95rem;
+  background: var(--card-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  width: 1.45rem;
+  height: 1.45rem;
+  display: grid;
+  place-items: center;
+}
+.frame-tier-0 { border-color: #95d5b2; box-shadow: 0 0 0 3px rgba(149,213,178,.22); }
+.frame-tier-25 { border-color: #b18cf0; box-shadow: 0 0 0 3px rgba(177,140,240,.3); }
+.frame-tier-50 { border-color: #ff85a9; box-shadow: 0 0 0 3px rgba(255,133,169,.28); }
+.frame-tier-75 { border-color: #f6c453; box-shadow: 0 0 0 3px rgba(246,196,83,.35), 0 0 14px rgba(246,196,83,.35); }
+.frame-tier-100 {
+  border: 3px solid transparent;
+  background: linear-gradient(var(--berry-soft), var(--berry-soft)) padding-box,
+              linear-gradient(120deg, #ff69d9, #7bdcff, #ffe68f, #ff69d9) border-box;
+  box-shadow: 0 0 18px rgba(242,126,161,.5);
+}
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-family: 'Mali', cursive;
+  font-size: .76rem;
+  font-weight: 700;
+  padding: .18rem .68rem;
+  border-radius: 999px;
+  background: var(--berry-soft);
+  color: var(--berry-dark);
+  border: 1.5px solid rgba(229,107,143,.35);
+}
+
+/* Rarity Colors */
+.r-N { --c: #9ca3af; }
+.r-R { --c: #56b4f5; }
+.r-SR { --c: #a78bfa; }
+.r-SSR { --c: #f4b942; }
+.r-UR { --c: #f45b7a; }
+.r-SECRET { --c: #f472d0; }
+.chip {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 800;
+  padding: .16rem .62rem;
+  border-radius: 999px;
+  color: #2b1820;
+  background: var(--c);
+  letter-spacing: .03em;
+}
+.r-SECRET .chip, .r-SECRET.chip {
+  background: linear-gradient(90deg, #ff85df, #8ae2ff, #ffe999, #ff85df);
+  background-size: 300% 100%;
+  color: #361742;
+  animation: sh 3.2s linear infinite;
+}
+@keyframes sh { to { background-position: 300% 0; } }
+
+/* Foil Booster Pack & Swipe-to-Tear */
+.pack-desk {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(229,107,143,.12), transparent 46%),
+    radial-gradient(circle at 84% 80%, rgba(159,133,232,.14), transparent 48%),
+    var(--surface);
+}
+.pack-stage { perspective: 1000px; user-select: none; }
+.booster-wrap {
+  position: relative;
+  width: min(14.5rem, 58vw);
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out;
+}
+.pack-under-glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 1.2rem;
+  background: radial-gradient(circle at 50% 18%, var(--peek, #ff9ebb), transparent 70%);
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.booster-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.85rem;
+  z-index: 6;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.32) 0 4px, transparent 4px 8px),
+    linear-gradient(135deg, #f38bae, #d96b98 55%, #b287e6);
+  border-radius: .85rem .85rem 0 0;
+  border: 2px solid rgba(255,255,255,.8);
+  border-bottom: 2px dashed rgba(255,255,255,.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: right bottom;
+  transition: transform .25s ease-out, opacity .25s;
+}
+.booster-top:active { cursor: grabbing; }
+.booster-top.torn {
+  transform: translate(45px, -36px) rotate(22deg) !important;
+  opacity: 0;
+}
+.tear-track {
+  position: relative;
+  width: 82%;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: rgba(74, 34, 52, 0.22);
+  display: flex;
+  align-items: center;
+  padding: 0 .5rem;
+  overflow: hidden;
+}
+.tear-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: rgba(255,255,255,.45);
+}
+.booster-body {
+  position: absolute;
+  top: 2.75rem; left: 0; right: 0; bottom: 0;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(255,255,255,.28), transparent 55%),
+    linear-gradient(150deg, #f38bae 0%, #de6f99 45%, #a989e8 100%);
+  border: 2px solid rgba(255,255,255,.85);
+  border-top: 0;
+  box-shadow: 0 16px 30px rgba(107, 56, 78, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 1rem;
+}
+.booster-body:before {
+  content: "";
+  position: absolute;
+  inset: .6rem;
+  border: 1.5px dashed rgba(255,255,255,.55);
+  border-radius: .85rem;
+  pointer-events: none;
+}
+.booster-body:disabled { opacity: .52; cursor: not-allowed; filter: grayscale(.25); }
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.34) 47%, rgba(255,255,255,.06) 54%, transparent 70%);
+  background-size: 260% 100%;
+  animation: surfaceShine 5s ease-in-out infinite;
+}
+@keyframes surfaceShine { 0%,15% { background-position: 140% 0; } 65%,100% { background-position: -100% 0; } }
+.float-pack { animation: floatPack 4.2s ease-in-out infinite; }
+@keyframes floatPack { 50% { transform: translateY(-8px) rotate(-1.2deg); } }
+.shake { animation: shake .38s infinite !important; }
+@keyframes shake { 25% { transform: rotate(-5deg) scale(1.04); } 75% { transform: rotate(5deg) scale(1.04); } }
+
+/* Toploader Collection Cards */
+.toploader {
+  position: relative;
+  border-radius: 1.15rem;
+  padding: .55rem .55rem .75rem;
+  background: var(--card-bg);
+  border: 2px solid color-mix(in srgb, var(--c) 52%, var(--line));
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 26%, var(--line)), 0 10px 20px rgba(74,53,59,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.toploader:hover {
+  transform: translateY(-4px) rotate(-.4deg);
+  box-shadow: 0 9px 0 color-mix(in srgb, var(--c) 45%, var(--line)), 0 16px 28px rgba(74,53,59,.13);
+}
+.toploader.r-SECRET {
+  background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+              linear-gradient(120deg, #ff7ce0, #84dfff, #ffe68f, #ff7ce0) border-box;
+  border: 2.5px solid transparent;
+}
+.copy-count {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  background: rgba(52, 31, 40, 0.84);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 800;
+  border: 1.5px solid rgba(255,255,255,.75);
+}
+
+/* 3D Reveal Card + Holographic Overlay + Back Flip */
+#rewardModal { background: rgba(28, 16, 24, 0.84); overflow: hidden; overscroll-behavior: contain; }
+#modalCard { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+#decoModal { backdrop-filter: none !important; background: rgba(28, 16, 24, 0.86) !important; }
+.effects-paused #pointerFxLayer { display: none; }
+.flip-scene { perspective: 1200px; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform .68s cubic-bezier(.22,.88,.28,1); }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(229,107,143,.16), transparent 50%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(229,107,143,.14) 23px 24px),
+    var(--card-bg);
+  border: 2.5px dashed var(--berry);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+.holo-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), rgba(255,255,255,.65), transparent 46%),
+    linear-gradient(125deg, rgba(255,115,210,.38), rgba(115,225,255,.38), rgba(255,235,125,.38), rgba(185,135,255,.38));
+  background-size: 200% 200%;
+  transition: opacity .25s;
+}
+.has-holo .holo-layer { opacity: .62; }
+
+/* Progress & Reward Status */
+.collection-track { height: .6rem; overflow: hidden; border-radius: 999px; background: var(--line); }
+.collection-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--berry), var(--lav)); transition: width .45s ease; }
+.reward-status {
+  display: inline-flex; align-items: center; border-radius: 999px; padding: .26rem .8rem;
+  font-size: .78rem; font-weight: 700; color: var(--muted); background: var(--surface); border: 1.5px solid var(--line);
+}
+.reward-status.is-new { color: #196b52; background: #dff7ee; border-color: #9de0c6; }
+
+/* Reveal Celebration FX */
+.flipin { animation: flipin .72s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes flipin { 0% { transform: rotateY(90deg) scale(.75); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.glow { box-shadow: 0 0 0 2px var(--c), 0 12px 30px rgba(45,22,34,.18); }
+.rays {
+  position: absolute; left: 50%; top: 44%;
+  width: min(560px, 90vmin); height: min(560px, 90vmin);
+  transform: translate(-50%, -50%);
+  pointer-events: none; opacity: var(--rays, 0);
+  display: none; will-change: transform;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--c) 55%, transparent) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000, transparent);
+  mask-image: radial-gradient(circle closest-side, #000, transparent);
+  animation: spinr 28s linear infinite;
+}
+#rewardModal.has-rays .rays { display: block; }
+@keyframes spinr { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.flashfx { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0; background: radial-gradient(circle at 50% 42%, #fff, var(--c) 38%, transparent 75%); }
+.flashfx.go { animation: flashgo .85s ease-out; }
+@keyframes flashgo { 0% { opacity: var(--fo, .5); } 100% { opacity: 0; } }
+.shock { position: fixed; left: 50%; top: 42%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid var(--c); opacity: 0; pointer-events: none; z-index: 62; animation: shock 1.15s ease-out forwards; }
+@keyframes shock { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(13); opacity: 0; } }
+.conf { position: fixed; top: -16px; width: 8px; height: 14px; border-radius: 3px; pointer-events: none; z-index: 65; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(720deg); } }
+.ember { position: fixed; bottom: -10px; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 65; opacity: 0; animation: rise linear forwards; }
+@keyframes rise { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -105vh); } }
+.spark { position: fixed; left: 50%; top: 42%; width: 8px; height: 8px; border-radius: 50%; background: var(--c); pointer-events: none; z-index: 70; animation: spark 1s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+.quake { animation: quake .55s; }
+@keyframes quake { 20% { transform: translate(-7px, 4px); } 40% { transform: translate(7px, -4px); } 60% { transform: translate(-4px, -3px); } 80% { transform: translate(4px, 3px); } }
+
+/* Ambient Sky (Day Sun + Clouds / Night Moon + Shooting Stars) */
+main { position: relative; z-index: 1; }
+#ambientScene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: paint; }
+.day-sky, .night-sky, #nightStars, #shootingStars { position: absolute; inset: 0; overflow: hidden; }
+.night-sky { display: none; }
+[data-theme="dark"] .night-sky { display: block; }
+[data-theme="dark"] .day-sky { display: none; }
+
+.day-sun {
+  position: absolute; top: 14%; right: 3%;
+  width: clamp(68px, 8vw, 108px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fffdf2, #ffebb3 58%, #ffd782);
+  box-shadow: 0 0 42px 20px rgba(255, 210, 125, .28), 0 0 90px 45px rgba(255, 182, 193, .18);
+  opacity: .9;
+}
+.day-cloud {
+  position: absolute; width: clamp(180px, 28vw, 420px); height: 64px;
+  left: -4%; top: 18%; border-radius: 50%;
+  background: rgba(255, 255, 255, .78); filter: blur(16px);
+  animation: dayCloudDrift 44s ease-in-out infinite alternate;
+}
+.day-cloud:nth-of-type(3) { left: 64%; top: 52%; height: 82px; opacity: .75; animation-duration: 56s; animation-delay: -20s; }
+.day-cloud:nth-of-type(4) { left: 18%; top: 82%; opacity: .7; animation-duration: 50s; animation-delay: -12s; }
+@keyframes dayCloudDrift { from { transform: translate3d(-32px, -6px, 0); } to { transform: translate3d(60px, 12px, 0); } }
+
+.night-moon {
+  position: absolute; top: 14%; right: 3%;
+  width: clamp(68px, 8vw, 106px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 33%, rgba(180, 150, 195, .22) 0 8%, transparent 9%),
+    radial-gradient(circle at 63% 62%, rgba(180, 150, 195, .18) 0 11%, transparent 12%),
+    radial-gradient(circle at 35% 72%, rgba(180, 150, 195, .14) 0 5%, transparent 6%),
+    radial-gradient(circle at 36% 30%, #fffafd, #f6e6f2 60%, #dec4dc);
+  box-shadow: inset -10px -8px 18px rgba(135, 98, 150, .25), 0 0 32px 12px rgba(255, 198, 226, .16), 0 0 85px 28px rgba(190, 155, 255, .1);
+}
+.sky-star { position: absolute; width: var(--size, 2px); height: var(--size, 2px); border-radius: 50%; background: #ffd6e7; box-shadow: 0 0 6px rgba(255, 198, 226, .6); opacity: .5; animation: twinkle var(--duration, 5s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8); } 50% { opacity: .88; transform: scale(1.15); } }
+.shooting-star { position: absolute; width: var(--length, 105px); height: 2px; border-radius: 999px; background: linear-gradient(90deg, #ffe3ef, rgba(255,182,215,.5) 35%, transparent); opacity: 0; transform: rotate(-35deg); animation: meteor var(--cycle, 13s) linear var(--delay, 0s) infinite; }
+@keyframes meteor { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(-35deg); } 3% { opacity: .95; } 16%,100% { opacity: 0; transform: translate3d(-60vw, 42vw, 0) rotate(-35deg); } }
+@media (max-width: 640px) { .day-sun, .night-moon { top: 4.8rem; right: 10px; width: 68px; } .day-cloud { height: 45px; } }
+
+#pointerFxLayer { position: fixed; inset: 0; z-index: 120; pointer-events: none; overflow: hidden; contain: strict; }
+.cursor-star, .cursor-heart { position: absolute; color: var(--star-color, var(--trail-0)); font-size: var(--size, 15px); line-height: 1; animation: cursorFloat var(--life, 900ms) ease-out forwards; }
+@keyframes cursorFloat { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.6); } 25% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 32px))) scale(0) rotate(45deg); } }
+.ring { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--berry); pointer-events: none; animation: ring .55s ease-out forwards; }
+@keyframes ring { to { transform: scale(6); opacity: 0; } }
+
+/* Language Flag */
+#languageBtn .language-flag { display: block; width: 24px; height: 16px; border-radius: 3px; }
+#languageBtn .flag-th { display: none; }
+:root[lang="en"] #languageBtn .flag-en { display: none; }
+:root[lang="en"] #languageBtn .flag-th { display: block; }
+
+.delete-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+.pop { animation: pop .28s ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+.effects-paused #ambientScene *, .effects-paused .float-pack, .effects-paused .card-sheen { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { *, .shake, .float-pack { animation: none !important; transition: none !important; } #pointerFxLayer { display: none; } }
+</style>
+</head>
+<body class="antialiased">
+
+<div id="ambientScene" aria-hidden="true">
+  <div class="day-sky">
+    <div class="day-sun"></div>
+    <div class="day-cloud"></div>
+    <div class="day-cloud"></div>
+    <div class="day-cloud"></div>
+  </div>
+  <div class="night-sky">
+    <div id="nightStars"></div>
+    <div class="night-moon"></div>
+    <div id="shootingStars"></div>
+  </div>
+</div>
+<div id="pointerFxLayer" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 backdrop-blur-md border-b-2" style="background:color-mix(in srgb,var(--card-bg) 88%,transparent);border-color:var(--line)">
+  <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button type="button" class="wax-seal" onclick="goToGacha()" aria-label="สุ่มการ์ด" title="สุ่มการ์ด" data-i18n-aria-label="drawTab" data-i18n-title="drawTab">C<span aria-hidden="true">✦</span></button>
+      <div class="leading-tight">
+        <div class="flex items-center gap-2">
+          <h1 class="font-hand font-bold text-lg sm:text-xl tracking-tight">Cayla Photo Gacha</h1>
+          <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--berry-soft);color:var(--berry-dark)">LIVE ATELIER ❤️</span>
+        </div>
+        <p class="text-xs" style="color:var(--muted)" data-i18n="tagline">สมุดสะสมโฟโต้การ์ดที่ระลึกหน้าไลฟ์ของเซล่า</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span id="connectionBadge" class="hidden sm:flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border" style="background:var(--sage-soft);border-color:var(--sage);color:var(--sage)">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:var(--sage)"></span><span data-i18n="connected">เชื่อมต่อแล้ว</span>
+      </span>
+      <button type="button" id="languageBtn" onclick="toggleLanguage()" class="icon-pill !w-auto px-2.5" aria-label="เปลี่ยนเป็นภาษาอังกฤษ" title="English">
+        <svg class="language-flag flag-en" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="m0 0 60 40m0-40L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0h6l24 16v4zm60 0v4L36 20h-6zM0 40v-4l24-16h6zm60 0h-6L30 24v-4z" fill="#c8102e"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>
+        <svg class="language-flag flag-th" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#a51931"/><path d="M0 10h60M0 30h60" stroke="#f4f5f8" stroke-width="6.667"/><path d="M0 20h60" stroke="#2d2a4a" stroke-width="13.333"/></svg>
+      </button>
+      <button type="button" id="themeBtn" onclick="toggleTheme()" class="icon-pill" aria-label="เปิดโหมดมืด" title="เปิดโหมดมืด" aria-pressed="false"></button>
+      <button id="soundBtn" onclick="toggleSound()" aria-label="เปิด/ปิดเสียง" data-i18n-aria-label="soundToggle" class="icon-pill text-sm">🔊</button>
+      <button id="logoutBtn" onclick="logout()" class="hidden btn-cream !py-1.5 !px-3 !text-xs" data-i18n="logout">ออกจากระบบ</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-6">
+
+  <!-- LOGIN SECTION -->
+  <section id="loginSection" class="max-w-md mx-auto mt-6">
+    <div class="scrap-panel p-7 sm:p-8">
+      <div class="washi"></div>
+      <div class="flex justify-center mb-5">
+        <div class="w-24 aspect-[2/3] rounded-2xl flex flex-col items-center justify-center text-white shadow-lg float-pack" style="background:linear-gradient(145deg,#f38bae,#a989e8);border:2px solid #fff">
+          <span class="text-2xl">✦</span>
+          <span class="font-hand font-bold text-xs tracking-widest mt-1">CAYLA</span>
+        </div>
+      </div>
+      <h2 class="font-hand text-2xl font-bold text-center" data-i18n="loginTitle">เข้าสู่สตูดิโอสุ่มการ์ดเซล่า</h2>
+      <p class="text-sm text-center mt-1 mb-6" style="color:var(--muted)" data-i18n="loginHint">รับรหัสยืนยันทางอีเมลเพื่อเปิดแฟ้มสะสมการ์ดของคุณ</p>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="emailInput" data-i18n="emailGmail">อีเมล (Gmail)</label>
+          <input type="email" id="emailInput" required placeholder="example@gmail.com" oninput="checkAdminEmailInput()" class="field" />
+        </div>
+        <div id="adminPinBox" class="hidden">
+          <label class="block text-sm font-semibold mb-1.5" style="color:var(--berry)" for="adminPinInput" data-i18n="adminPin">🔐 รหัสผู้ดูแลระบบ (Admin PIN)</label>
+          <input type="password" id="adminPinInput" placeholder="กรอก Admin PIN" data-i18n-placeholder="adminPinPlaceholder" class="field" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1.5" for="nameInput">
+            <span data-i18n="nickname">ชื่อเล่นในแชตไลฟ์</span> <span class="font-normal" style="color:var(--muted)" data-i18n="optional">(ไม่บังคับ)</span>
+          </label>
+          <input type="text" id="nameInput" placeholder="ชื่อที่ให้เซล่าเรียกในไลฟ์" data-i18n-placeholder="nicknamePlaceholder" class="field" />
+        </div>
+        <div id="otpBox" class="hidden space-y-2">
+          <label for="otpInput" class="block text-sm font-semibold" data-i18n="otpLabel">รหัส OTP 6 หลักจากอีเมล (หมดอายุใน 5 นาที)</label>
+          <input id="otpInput" class="field text-center font-num text-lg tracking-[.45em]" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" />
+          <button type="button" onclick="resetLoginChallenge()" class="text-xs font-bold underline" style="color:var(--berry)" data-i18n="changeEmail">เปลี่ยนอีเมล / ขอรหัสใหม่</button>
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-berry w-full py-3.5 text-base" data-i18n="sendOtp">ส่งรหัส OTP</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP SECTION -->
+  <section id="appSection" class="hidden space-y-6">
+
+    <!-- USER PASSPORT HEADER -->
+    <div class="scrap-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="washi"></div>
+      <div class="flex items-center gap-3.5 min-w-0">
+        <button type="button" onclick="switchTab('milestones')" id="avatarWrap" class="avatar-wrap frame-tier-0" title="คลิกเพื่อเปลี่ยนฉายาและกรอบโปรไฟล์">
+          <span id="userAvatar">U</span>
+          <span id="avatarFrameEmoji" class="frame-badge">🌱</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="displayUserName" class="font-bold text-base sm:text-lg truncate">User</span>
+            <span id="adminBadge" class="hidden chip" style="--c:var(--butter)">ADMIN</span>
+          </div>
+          <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="switchTab('milestones')" id="userTitleBadge" class="title-pill hover:brightness-95 transition">ผู้ชมหน้าใหม่ป้ายแดง 🌱</button>
+            <span id="displayUserEmail" class="text-xs truncate" style="color:var(--muted)">user@gmail.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOKEN TICKET -->
+      <div class="token-ticket">
+        <div class="w-9 h-9 rounded-full grid place-items-center font-hand font-bold text-base text-white shadow" style="background:var(--berry)">🎟️</div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider leading-none" style="color:var(--muted)" data-i18n="tokenBalance">ตั๋วสุ่มคงเหลือ</p>
+          <p class="font-num text-2xl font-extrabold leading-tight" style="color:var(--berry-dark)" id="tokenBalance">0</p>
+        </div>
+        <button id="refreshBtn" onclick="refreshUserData()" title="รีเฟรชข้อมูล" data-i18n-title="refreshData" aria-label="รีเฟรชข้อมูล" data-i18n-aria-label="refreshData" class="icon-pill ml-1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- BINDER NAVIGATION -->
+    <nav class="flex gap-2 overflow-x-auto pb-1" aria-label="เมนู" data-i18n-aria-label="navigation">
+      <button onclick="switchTab('gacha')" id="tabBtn-gacha" class="binder-tab on"><span>🎴</span><span data-i18n="drawTab">ฉีกซองการ์ด</span></button>
+      <button onclick="switchTab('history')" id="tabBtn-history" class="binder-tab"><span>📖</span><span data-i18n="collectionTab">แฟ้มสะสม</span> <span id="historyCount" class="opacity-80 font-num">0</span></button>
+      <button onclick="switchTab('milestones')" id="tabBtn-milestones" class="binder-tab"><span>🏅</span><span data-i18n="milestoneTab">ฉายา & สติกเกอร์</span></button>
+      <button onclick="switchTab('admin')" id="tabBtn-admin" class="hidden binder-tab" hidden style="display:none">👑 Admin</button>
+    </nav>
+
+    <!-- TAB 1: GACHA -->
+    <div id="tab-gacha" class="tab-content grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div class="scrap-panel pack-desk lg:col-span-3 p-6 sm:p-9 flex flex-col items-center justify-center text-center overflow-hidden min-h-[470px]">
+        <p class="font-hand text-sm font-semibold px-3 py-1 rounded-full mb-3 border" style="background:var(--card-bg);border-color:var(--line);color:var(--berry-dark)" data-i18n="tearInstruction">✂️ รูดรอยปรุด้านบนซองเพื่อฉีก หรือแตะที่ซองได้เลย!</p>
+
+        <div class="pack-stage relative my-2">
+          <div id="boosterWrap" class="booster-wrap float-pack">
+            <div id="packUnderGlow" class="pack-under-glow"></div>
+
+            <!-- Interactive Tear Strip -->
+            <div id="packTearStrip" class="booster-top" title="รูดไปทางขวาเพื่อฉีกซอง">
+              <div class="tear-track">
+                <div id="tearFill" class="tear-fill"></div>
+                <span class="relative z-10 text-[11px] font-bold tracking-wider text-white flex items-center gap-1">✂️ <span data-i18n="swipeTear">รูดฉีกซองตรงนี้ ➔</span></span>
+              </div>
+            </div>
+
+            <!-- Main Foil Pack Body -->
+            <button type="button" id="gachaCapsule" onclick="handleDraw()" aria-describedby="drawHint" aria-label="แตะที่การ์ดเพื่อสุ่ม ใช้ 1 Token" data-i18n-aria-label="drawAria" class="booster-body">
+              <div class="w-16 h-16 rounded-full border-2 border-white/75 grid place-items-center text-3xl bg-white/15 shadow-inner">
+                <span id="capsuleEmoji">✦</span>
+              </div>
+              <span class="font-hand text-xl font-bold tracking-widest mt-1">CAYLA</span>
+              <span class="text-[10px] font-bold tracking-[.2em] uppercase opacity-90 bg-black/15 px-2.5 py-0.5 rounded-full">STREAM PHOTOCARD</span>
+              <span class="card-sheen" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" id="quickDrawBtn" onclick="handleDraw()" class="btn-berry px-6 py-2.5 text-sm">✨ <span data-i18n="drawBtnText">เปิดซองทันที (ใช้ 1 ตั๋ว)</span></button>
+        </div>
+        <p id="drawHint" data-i18n="drawHint" class="mt-3 text-xs font-medium" style="color:var(--muted)">ลุ้นรับโฟโต้การ์ดระดับ N ถึง SECRET พร้อมลายเซ็นหลังการ์ด</p>
+        <p id="insufficientWarning" class="hidden mt-4 text-xs font-semibold px-3.5 py-2 rounded-xl border" style="background:#ffe8ee;border-color:#f5a3b9;color:#9e2a4b" data-i18n="insufficientTokens">Token ไม่พอ กรุณาติดต่อ Admin หรือย่อยการ์ดซ้ำในแฟ้มสะสมนะคะ</p>
+      </div>
+
+      <!-- REWARD POOL & PROGRESS -->
+      <div class="scrap-panel lg:col-span-2 p-5 flex flex-col">
+        <h4 class="font-hand text-lg font-bold mb-0.5" data-i18n="rewardPool">เรทและรายชื่อการ์ดในตู้</h4>
+        <p class="text-xs mb-4" style="color:var(--muted)" data-i18n="rewardPoolHint">ชื่อการ์ดจะเปิดเผยเมื่อคุณสุ่มเจอแล้ว</p>
+
+        <div class="mb-4 p-3.5 rounded-2xl border-2" style="background:var(--surface);border-color:var(--line)">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p id="collectionProgressLabel" class="text-xs font-bold" data-i18n="collectionProgress">ความคืบหน้าแฟ้มสะสม</p>
+            <span id="collectionPercent" class="font-num text-sm font-extrabold" style="color:var(--berry-dark)">0%</span>
+          </div>
+          <div id="collectionProgress" class="collection-track" role="progressbar" aria-labelledby="collectionProgressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="collectionProgressFill" class="collection-fill"></div>
+          </div>
+          <div class="flex items-center justify-between mt-2.5 text-xs">
+            <span><span data-i18n="collected">สะสมแล้ว</span> <strong id="collectionFound" class="font-num text-sm">0</strong> / <span id="collectionTotal" class="font-num">0</span> <span data-i18n="cardTypes">แบบ</span></span>
+            <button type="button" onclick="switchTab('milestones')" class="font-bold underline" style="color:var(--berry)" data-i18n="seeTitles">ดูฉายา ➔</button>
+          </div>
+          <p id="collectionProgressHint" class="text-[11px] mt-1" style="color:var(--muted)" data-i18n="noRewards">ยังไม่มีรายการการ์ดให้สะสม</p>
+        </div>
+
+        <div id="rewardPoolList" class="space-y-2 overflow-y-auto max-h-[290px] pr-1"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: COLLECTION BINDER -->
+    <div id="tab-history" class="tab-content hidden">
+      <div class="scrap-panel p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+          <div>
+            <h3 class="font-hand text-xl font-bold" data-i18n="yourCollection">แฟ้มสะสมโฟโต้การ์ดของคุณ</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)" data-i18n="collectionHint">ย่อยการ์ดซ้ำ 1 ใบ ได้ 0.5 Token · ย่อยครบ 2 ใบ ได้ตั๋วสุ่มฟรี 1 ครั้ง!</p>
+          </div>
+          <button type="button" id="bulkRecycleBtn" onclick="handleBulkRecycle()" class="btn-cream !text-xs">
+            ♻️ <span data-i18n="bulkRecycle">ย่อยใบซ้ำทั้งหมด</span> (<span id="dupCountBadge" class="font-num font-bold">0</span>)
+          </button>
+        </div>
+
+        <!-- Half-token helper banner -->
+        <div id="halfTokenBanner" class="hidden mb-4 px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2" style="background:var(--berry-soft);border-color:var(--berry);color:var(--berry-dark)">
+          <span data-i18n="halfTokenTip">💡 ตอนนี้คุณมีเศษ 0.5 Token! ย่อยการ์ดซ้ำเพิ่มอีกแค่ 1 ใบ ก็กดสุ่มซองต่อไปได้เลยน้า</span>
+        </div>
+
+        <!-- Search, Sort & Rarity Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+          <div class="flex flex-wrap gap-1.5" id="rarityFilter"></div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <input type="search" id="collectionSearch" oninput="renderHistory()" placeholder="ค้นหาชื่อการ์ด..." data-i18n-placeholder="searchCard" class="field !py-1.5 !px-3 !text-xs sm:!w-44" />
+            <select id="collectionSort" onchange="renderHistory()" class="field !py-1.5 !px-2.5 !text-xs !w-auto">
+              <option value="newest" data-i18n="sortNewest">ล่าสุด</option>
+              <option value="rarity" data-i18n="sortRarity">ความแรร์สูงสุด</option>
+              <option value="copies" data-i18n="sortCopies">ใบซ้ำมากสุด</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="historyGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STREAMER VIEWER MILESTONES & STICKER BOOK -->
+    <div id="tab-milestones" class="tab-content hidden">
+      <div class="scrap-panel p-5 sm:p-6">
+        <div class="washi"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-hand text-xl font-bold" data-i18n="milestoneHeading">สมุดสติกเกอร์ & ฉายาคนดูไลฟ์ของเซล่า</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)" data-i18n="milestoneSub">ยิ่งสะสมแบบการ์ดครบเปอร์เซ็นต์ ยิ่งปลดล็อกยศหน้าแชตและกรอบโปรไฟล์สุดพิเศษ!</p>
+          </div>
+          <span id="milestoneSummaryBadge" class="title-pill text-sm py-1 px-3">0%</span>
+        </div>
+
+        <div id="milestoneGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ADMIN -->
+    <div id="tab-admin" class="tab-content hidden">
+      <div class="scrap-panel p-5 sm:p-6">
+        <h3 class="font-hand text-xl font-bold" data-i18n="manageTokens">จัดการ Token ผู้เล่นในช่อง</h3>
+        <p class="text-xs mb-4" style="color:var(--muted)" data-i18n="manageTokensHint">เลือกผู้ชมจากตารางหรือกรอกอีเมล แล้วเพิ่ม/ลดตั๋วสุ่มได้ทันที</p>
+
+        <div class="grid md:grid-cols-2 gap-4 p-4 rounded-2xl border-2" style="background:var(--surface);border-color:var(--line)">
+          <div>
+            <label class="block text-xs font-bold mb-1.5" for="adminTargetEmail" data-i18n="playerEmail">อีเมลผู้เล่น</label>
+            <input type="email" id="adminTargetEmail" placeholder="player01@gmail.com" class="field" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="quickAdjust">ปรับด่วน</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="adminAdjustTokens(-5)" class="btn-cream !py-1.5 !px-3 !text-xs" style="color:#be3455">-5</button>
+              <button type="button" onclick="adminAdjustTokens(-1)" class="btn-cream !py-1.5 !px-3 !text-xs" style="color:#be3455">-1</button>
+              <button type="button" onclick="adminAdjustTokens(1)" class="btn-cream !py-1.5 !px-3 !text-xs" style="color:#1c7c5c">+1</button>
+              <button type="button" onclick="adminAdjustTokens(5)" class="btn-cream !py-1.5 !px-3 !text-xs" style="color:#1c7c5c">+5</button>
+              <button type="button" onclick="adminAdjustTokens(10)" class="btn-cream !py-1.5 !px-3 !text-xs" style="color:#1c7c5c">+10</button>
+            </div>
+          </div>
+          <div class="md:col-span-2 flex flex-wrap gap-2 pt-3 border-t" style="border-color:var(--line)">
+            <div class="flex flex-1 min-w-[220px] gap-2">
+              <button type="button" onclick="stepDelta(-1)" aria-label="ลด 1" data-i18n-aria-label="decreaseOne" class="icon-pill shrink-0 text-lg font-bold">−</button>
+              <input type="number" step="0.5" inputmode="decimal" id="adminCustomDelta" placeholder="ระบุจำนวนเอง เช่น 20 หรือ -3" data-i18n-placeholder="customAmount" class="field flex-1 text-center font-num" />
+              <button type="button" onclick="stepDelta(1)" aria-label="เพิ่ม 1" data-i18n-aria-label="increaseOne" class="icon-pill shrink-0 text-lg font-bold">+</button>
+            </div>
+            <button type="button" id="adminCustomBtn" onclick="adminApplyCustomDelta()" class="btn-berry px-5 py-2.5 text-sm" data-i18n="updateTokens">อัปเดต Token</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-6 mb-3">
+          <h4 class="text-sm font-bold" data-i18n="users">รายชื่อคนดูในระบบ</h4>
+          <button id="adminRefreshBtn" onclick="loadAllUsersForAdmin()" class="btn-cream !py-1.5 !px-3 !text-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span data-i18n="refreshUsers">รีเฟรชรายชื่อ</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border-2" style="border-color:var(--line)">
+          <table class="w-full text-left text-sm">
+            <thead class="text-xs" style="background:var(--surface);color:var(--muted)">
+              <tr>
+                <th class="px-4 py-3" data-i18n="email">อีเมล</th>
+                <th class="px-4 py-3" data-i18n="name">ชื่อ</th>
+                <th class="px-4 py-3" data-i18n="role">สิทธิ์</th>
+                <th class="px-4 py-3 text-right">Tokens</th>
+                <th class="px-4 py-3 text-center" data-i18n="manage">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody" class="divide-y" style="border-color:var(--line)"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- REWARD REVEAL & CARD FLIP MODAL -->
+<div id="rewardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closeRewardModal()">
+  <div class="rays"></div>
+  <div id="flashFx" class="flashfx"></div>
+
+  <div id="modalCard" class="flipin scrap-panel relative z-10 w-full max-w-sm p-5 text-center my-auto">
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+      <div id="modalRarityBadge" class="chip text-xs px-3.5 py-1">SSR</div>
+      <span id="modalRewardStatus" class="reward-status" role="status" data-i18n="inCollection">การ์ดในคลัง</span>
+    </div>
+
+    <!-- 3D Tilt + Flip Container -->
+    <div id="modalTiltStage" class="flip-scene mx-auto w-fit max-w-full">
+      <div id="modalFlipInner" class="flip-inner">
+        <!-- Front Face -->
+        <div id="modalFrame" class="flip-face glow relative overflow-hidden rounded-2xl p-2 w-fit max-w-full mx-auto" style="background:var(--card-bg)">
+          <img id="modalRewardImg" src="" alt="รางวัลที่ได้" data-i18n-alt="rewardImage" class="block w-auto h-auto max-w-full max-h-[46vh] rounded-xl mx-auto" />
+          <div id="modalHoloLayer" class="holo-layer"></div>
+        </div>
+
+        <!-- Back Face (Streamer Secret Note) -->
+        <div class="flip-face flip-back">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-3" style="color:var(--berry)">
+              <span>💌 CAYLA STREAM NOTE</span>
+              <span id="backRarityTag" class="font-num">SSR</span>
+            </div>
+            <p id="backSecretMessage" class="font-hand text-sm leading-relaxed mt-2"></p>
+          </div>
+          <div class="pt-3 border-t border-dashed flex items-center justify-between text-[11px]" style="border-color:var(--line);color:var(--muted)">
+            <span id="backCollectedStamp">Collected ♥</span>
+            <span class="font-hand font-bold text-sm" style="color:var(--berry-dark)">— Cayla ✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 flex justify-center gap-2">
+      <button type="button" onclick="toggleModalFlip()" class="btn-cream !py-1 !px-3 !text-xs">🔄 <span data-i18n="flipCardBtn">พลิกดูข้อความหลังการ์ด</span></button>
+      <button type="button" onclick="openDecoBooth()" class="btn-cream !py-1 !px-3 !text-xs">🎀 <span data-i18n="decoCardBtn">แต่งเคสอวดโซเชียล</span></button>
+    </div>
+
+    <p id="modalRewardIntro" class="text-xs mt-3" style="color:var(--muted)" data-i18n="youReceived">คุณได้รับ</p>
+    <p id="modalRewardName" class="font-hand text-xl font-bold mt-0.5" data-i18n="rewardName">ชื่อรางวัล</p>
+    <p id="modalRewardCopies" class="text-xs mt-1 mb-4" style="color:var(--muted)"></p>
+
+    <div class="flex gap-2">
+      <button id="modalDownloadBtn" onclick="downloadCurrentReward()" class="btn-berry flex-1 py-2.5 text-sm flex items-center justify-center gap-1.5">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        <span data-i18n="downloadPhoto">บันทึกรูปต้นฉบับ</span>
+      </button>
+      <button onclick="closeRewardModal()" class="btn-cream px-4" data-i18n="close">ปิด</button>
+    </div>
+    <button type="button" onclick="viewRewardInCollection()" class="w-full mt-2.5 text-xs font-bold underline py-1" style="color:var(--muted)" data-i18n="viewCollection">เปิดดูในแฟ้มสะสม</button>
+  </div>
+</div>
+
+<!-- TOPLOADER DECO BOOTH MODAL -->
+<div id="decoModal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 overflow-y-auto" style="background:rgba(34,20,29,.75);backdrop-filter:blur(6px)" onclick="if(event.target===this)closeDecoBooth()">
+  <div class="scrap-panel w-full max-w-md p-5 my-auto">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="font-hand text-lg font-bold">🎀 <span data-i18n="decoTitle">โต๊ะแต่งเคสโฟโต้การ์ด</span></h3>
+      <button type="button" onclick="closeDecoBooth()" class="icon-pill !w-8 !h-8 text-sm">✕</button>
+    </div>
+
+    <div class="flex justify-center mb-4">
+      <canvas id="decoCanvas" width="600" height="820" class="w-60 h-auto rounded-2xl shadow-lg border-2" style="border-color:var(--line)"></canvas>
+    </div>
+
+    <div class="space-y-3 text-xs">
+      <div>
+        <label class="font-bold block mb-1.5" data-i18n="decoFrameLabel">สีเฟรมเคสใส (Toploader):</label>
+        <div class="flex flex-wrap gap-2" id="decoThemeBtns">
+          <button type="button" onclick="setDecoFrame('strawberry')" class="btn-cream !py-1 !px-2.5 !text-xs">🌸 ชมพูนม</button>
+          <button type="button" onclick="setDecoFrame('lavender')" class="btn-cream !py-1 !px-2.5 !text-xs">💜 ลาเวนเดอร์</button>
+          <button type="button" onclick="setDecoFrame('mint')" class="btn-cream !py-1 !px-2.5 !text-xs">🌿 มิ้นต์พาสเทล</button>
+          <button type="button" onclick="setDecoFrame('butter')" class="btn-cream !py-1 !px-2.5 !text-xs">🍯 ครีมเนย</button>
+          <button type="button" onclick="setDecoFrame('midnight')" class="btn-cream !py-1 !px-2.5 !text-xs">🌙 มิดไนท์</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="font-bold block mb-1.5" data-i18n="decoStickerLabel">เซตสติกเกอร์มุมการ์ด:</label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setDecoSticker('sweet')" class="btn-cream !py-1 !px-2.5 !text-xs">🎀 โบว์ & หัวใจ</button>
+          <button type="button" onclick="setDecoSticker('stream')" class="btn-cream !py-1 !px-2.5 !text-xs">🎧 คู่หูหน้าไลฟ์</button>
+          <button type="button" onclick="setDecoSticker('royal')" class="btn-cream !py-1 !px-2.5 !text-xs">👑 มงกุฎเพชร</button>
+          <button type="button" onclick="setDecoSticker('clean')" class="btn-cream !py-1 !px-2.5 !text-xs">✨ มินิมอล</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="font-bold block mb-1" for="decoCaptionInput" data-i18n="decoNoteLabel">ข้อความใต้โพลาลอยด์:</label>
+        <input type="text" id="decoCaptionInput" maxlength="36" oninput="renderDecoCanvas()" placeholder="พิมพ์ข้อความน่ารักๆ อวดเซล่า..." class="field !py-1.5 !px-3 !text-xs" />
+      </div>
+    </div>
+
+    <div class="flex gap-2 mt-4">
+      <button type="button" onclick="exportDecoImage()" class="btn-berry flex-1 py-2.5 text-sm">📸 <span data-i18n="saveDecoBtn">บันทึกรูปเคสการ์ด</span></button>
+      <button type="button" onclick="closeDecoBooth()" class="btn-cream px-4 text-sm" data-i18n="close">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<!-- iOS SAVE SHEET -->
+<div id="saveSheet" class="fixed inset-0 z-[95] hidden flex-col items-center justify-center gap-4 p-5 bg-black/90" onclick="if(event.target===this)closeSaveSheet()">
+  <p class="text-sm text-center text-white"><span data-i18n="saveHint">กดค้างที่รูป แล้วเลือก</span> <b class="text-pink-300" data-i18n="saveAction">“บันทึกไปยังรูปภาพ”</b></p>
+  <img id="saveImg" src="" alt="รูปที่ต้องการบันทึก" data-i18n-alt="saveImage" class="max-w-full max-h-[70vh] rounded-2xl" />
+  <button onclick="closeSaveSheet()" class="btn-cream py-2.5 px-6" data-i18n="close">ปิด</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-3 rounded-2xl text-sm font-semibold shadow-2xl border-2 max-w-[90vw]"></div>
+
+<script>
+const SUPER_ADMIN_EMAILS = ['kirane3412@gmail.com'];
+const ADMIN_EMAILS = SUPER_ADMIN_EMAILS;
+const STORAGE_KEY_USER = 'gacha_session_user_v3';
+const STORAGE_KEY_PIN = 'gacha_session_pin_v3';
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxarZwAn2TJlvpDimESx4rnL4qDCZQSZaQlwBQXnBsKX8g40hRGRGBsJxooZjjJd-QnVw/exec';
+const BONUS_MAP = { 25: 1, 50: 2, 75: 3, 100: 5 };
+
+/* ---------- ฉายาคนดูไลฟ์ของเซล่า & สมุดสติกเกอร์ 5 ระดับ ---------- */
+const MILESTONES = [
+  {
+    pct: 0,
+    icon: '🌱',
+    frameClass: 'frame-tier-0',
+    th: 'ผู้ชมหน้าใหม่ป้ายแดง 🌱',
+    en: 'Newbie Viewer 🌱',
+    descTh: 'ก้าวแรกเข้าสู่ห้องไลฟ์ของเซล่า ยินดีต้อนรับสู่ด้อมน้า!',
+    descEn: 'Welcome to Cayla’s stream! Your photocard journey begins here.'
+  },
+  {
+    pct: 25,
+    icon: '🎧',
+    frameClass: 'frame-tier-25',
+    th: 'คู่หูเฝ้าไลฟ์ของเซล่า 🎧',
+    en: "Cayla's Loyal Stream Buddy 🎧",
+    descTh: 'สะสมครบ 25% — อยู่เป็นเพื่อนคุยตั้งแต่เปิดสตรีมยันปิดไลฟ์เลยนะ!',
+    descEn: '25% Collected — Staying right beside Cayla from start to raid!'
+  },
+  {
+    pct: 50,
+    icon: '💗',
+    frameClass: 'frame-tier-50',
+    th: 'กำลังใจก้อนจิ๋วของเซล่า 💗',
+    en: 'Heart Spammer 💗',
+    descTh: 'สะสมครบ 50% — คนเก่งที่คอยกดหัวใจรัวๆ เติมพลังให้เซล่าเสมอ',
+    descEn: '50% Collected — Always showering Cayla’s chat with warm hearts!'
+  },
+  {
+    pct: 75,
+    icon: '🌟',
+    frameClass: 'frame-tier-75',
+    th: 'VIP ประจำห้องไลฟ์เซล่า 🌟',
+    en: "Cayla's Stream VIP 🌟",
+    descTh: 'สะสมครบ 75% — แค่เห็นชื่อเด้งในแชต เซล่าก็จำได้ทันที!',
+    descEn: '75% Collected — An iconic regular Cayla recognizes right away!'
+  },
+  {
+    pct: 100,
+    icon: '💎',
+    frameClass: 'frame-tier-100',
+    th: 'ตำนานสายเปย์คู่บุญเซล่า 💎',
+    en: "Cayla's Legendary Patron 💎",
+    descTh: 'สะสมครบ 100% ทุกแบบ! ผู้ซัพพอร์ตระดับตำนานหนึ่งเดียวในใจเซล่า',
+    descEn: '100% Complete! The ultimate legendary patron of Cayla’s channel!'
+  }
+];
+
+const SECRET_NOTES_TH = {
+  N: 'ขอบคุณที่แวะมานั่งดูไลฟ์ของเซล่าน้า แค่เห็นชื่อในแชตก็ดีใจมากๆ แล้ว (ถึงจะพิมพ์แค่เลข 5 ก็ตาม) 💬',
+  R: 'วันนี้เหนื่อยไหมคะ? ให้รอยยิ้มหวานๆ ของเซล่าช่วยฮีลใจ... ส่วนค่าฮีลรบกวนโดเนทค่าชานมด้วยน้า 🤭',
+  SR: 'ใบนี้แอบโพสท่าเซ็กซี่สู้กล้องสุดชีวิต! เอวเคล็ดนิดหน่อยแต่เพื่อแฟนคลับคนโปรด เซล่ายอมค่ะ 🎧',
+  SSR: 'ชุดนี้แอบแซ่บเกินต้านใช่ไหมล่ะ? จ้องนานระวังเลือดกำเดาไหลนะ เซล่าไม่มีทิชชู่แจกในไลฟ์หรอก 💋',
+  UR: 'กรี๊ดด การ์ด UR ออกแล้ว! ภาพลับสุดแซ่บขนาดนี้ เก็บไว้ดูคนเดียวตอนดึกนะ ถ้าแม่เดินผ่านมาให้รีบสลับหน้าจอทันที! 💗',
+  SECRET: '✨ ความลับสุดยอดที่เห็นได้แค่เธอคนเดียว! ภาพนี้แซ่บจนระบบแทบแบน... ห้ามกดเซฟไปตั้งวอลเปเปอร์เด็ดขาดนะ เดี๋ยวคนอื่นเห็นแล้วจะหาว่าเซล่าไม่เตือน! 💎🔥'
+};
+const SECRET_NOTES_EN = {
+  N: 'Thanks for stopping by Cella’s stream! Just seeing your name in chat already makes my day (even if you only typed "lol") 💬',
+  R: 'Rough day? Let Cella’s sweet smile heal your soul... though for the healing fee, I accept boba donations 🤭',
+  SR: 'I posed extra hard and sexy for this shot! Pulled my back a little, but anything for my favorite fan 🎧',
+  SSR: 'Too hot to handle, right? Care not to get a nosebleed from staring—Cella isn’t handing out tissues on stream 💋',
+  UR: 'OMG, a UR card?! Keep this spicy secret photo to yourself late at night—and hit Alt+Tab fast if your mom walks by! 💗',
+  SECRET: '✨ The ultimate secret for your eyes only! This pic is so hot the system nearly banned it... Do NOT save this as your wallpaper, don’t say Cella didn’t warn you! 💎🔥'
+};
+
+const TRANSLATIONS = {
+  th: {
+    sendOtp: 'ส่งรหัส OTP',
+    verifyOtp: 'ยืนยันและเข้าสู่ระบบ',
+    otpLabel: 'รหัส OTP 6 หลักจากอีเมล (หมดอายุใน 5 นาที)',
+    changeEmail: 'เปลี่ยนอีเมล / ขอรหัสใหม่',
+    otpSent: 'ส่งรหัสแล้ว ตรวจกล่องจดหมายและสแปมนะคะ',
+    sessionExpired: 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง',
+    deleteOne: 'ย่อยใบซ้ำ (+0.5)',
+    deleting: 'กำลังย่อย…',
+    keepLastCopy: 'เก็บไว้ 1 ใบ',
+    deleted: 'ย่อยการ์ดแล้ว ได้รับ {count} Token',
+    tagline: 'สมุดสะสมโฟโต้การ์ดที่ระลึกหน้าไลฟ์ของเซล่า',
+    connected: 'เชื่อมต่อแล้ว',
+    logout: 'ออกจากระบบ',
+    loginTitle: 'เข้าสู่สตูดิโอสุ่มการ์ดเซล่า',
+    loginHint: 'รับรหัสยืนยันทางอีเมลเพื่อเปิดแฟ้มสะสมการ์ดของคุณ',
+    emailGmail: 'อีเมล (Gmail)',
+    adminPin: '🔐 รหัสผู้ดูแลระบบ (Admin PIN)',
+    adminPinPlaceholder: 'กรอก Admin PIN',
+    nickname: 'ชื่อเล่นในแชตไลฟ์',
+    optional: '(ไม่บังคับ)',
+    nicknamePlaceholder: 'ชื่อที่ให้เซล่าเรียกในไลฟ์',
+    checking: 'กำลังตรวจสอบ...',
+    tokenBalance: 'ตั๋วสุ่มคงเหลือ',
+    refreshData: 'รีเฟรชข้อมูล',
+    navigation: 'เมนู',
+    drawTab: 'ฉีกซองการ์ด',
+    collectionTab: 'แฟ้มสะสม',
+    milestoneTab: 'ฉายา & สติกเกอร์',
+    tearInstruction: '✂️ รูดรอยปรุด้านบนซองเพื่อฉีก หรือแตะที่ซองได้เลย!',
+    swipeTear: 'รูดฉีกซองตรงนี้ ➔',
+    drawBtnText: 'เปิดซองทันที (ใช้ 1 ตั๋ว)',
+    drawAria: 'แตะที่การ์ดเพื่อสุ่ม ใช้ 1 Token',
+    drawHint: 'ลุ้นรับโฟโต้การ์ดระดับ N ถึง SECRET พร้อมลายเซ็นหลังการ์ด',
+    insufficientTokens: 'Token ไม่พอ กรุณาติดต่อ Admin หรือย่อยการ์ดซ้ำในแฟ้มสะสมนะคะ',
+    rewardPool: 'เรทและรายชื่อการ์ดในตู้',
+    rewardPoolHint: 'ชื่อการ์ดจะเปิดเผยเมื่อคุณสุ่มเจอแล้ว',
+    collectionProgress: 'ความคืบหน้าแฟ้มสะสม',
+    collected: 'สะสมแล้ว',
+    cardTypes: 'แบบ',
+    seeTitles: 'ดูฉายา ➔',
+    progressAria: 'สะสมแล้ว {found} จาก {total} แบบ',
+    noRewards: 'ยังไม่มีรายการการ์ดให้สะสม',
+    complete: 'สะสมครบทุกแบบแล้ว! ปลดล็อกฉายาระดับตำนาน 💎',
+    remaining: 'อีก {count} แบบ จะครบคอลเลกชันทั้งหมด',
+    yourCollection: 'แฟ้มสะสมโฟโต้การ์ดของคุณ',
+    collectionHint: 'ย่อยการ์ดซ้ำ 1 ใบ ได้ 0.5 Token · ย่อยครบ 2 ใบ ได้ตั๋วสุ่มฟรี 1 ครั้ง!',
+    bulkRecycle: 'ย่อยใบซ้ำทั้งหมด',
+    bulkConfirm: 'ต้องการย่อยการ์ดซ้ำทั้งหมด {count} ใบ (ระบบจะเก็บต้นฉบับไว้อย่างละ 1 ใบ) เพื่อรับ {tokens} Token ใช่ไหมคะ?',
+    noDuplicates: 'ยังไม่มีการ์ดใบซ้ำให้ย่อยเลยค่ะ',
+    halfTokenTip: '💡 ตอนนี้คุณมีเศษ 0.5 Token! ย่อยการ์ดซ้ำเพิ่มอีกแค่ 1 ใบ ก็กดสุ่มซองต่อไปได้เลยน้า',
+    searchCard: 'ค้นหาชื่อการ์ด...',
+    sortNewest: 'ล่าสุด',
+    sortRarity: 'ความแรร์สูงสุด',
+    sortCopies: 'ใบซ้ำมากสุด',
+    milestoneHeading: 'สมุดสติกเกอร์ & ฉายาคนดูไลฟ์ของเซล่า',
+    milestoneSub: 'ยิ่งสะสมแบบการ์ดครบเปอร์เซ็นต์ ยิ่งปลดล็อกยศหน้าแชตและกรอบโปรไฟล์สุดพิเศษ!',
+    equipped: 'กำลังสวมใส่ ✓',
+    equipBtn: 'สวมใส่ฉายานี้',
+    lockedMilestone: 'สะสมให้ถึง {pct}% เพื่อปลดล็อก',
+    manageTokens: 'จัดการ Token ผู้เล่นในช่อง',
+    manageTokensHint: 'เลือกผู้ชมจากตารางหรือกรอกอีเมล แล้วเพิ่ม/ลดตั๋วสุ่มได้ทันที',
+    playerEmail: 'อีเมลผู้เล่น',
+    quickAdjust: 'ปรับด่วน',
+    decreaseOne: 'ลด 1',
+    increaseOne: 'เพิ่ม 1',
+    customAmount: 'ระบุจำนวนเอง เช่น 20 หรือ -3',
+    updateTokens: 'อัปเดต Token',
+    users: 'รายชื่อคนดูในระบบ',
+    refreshUsers: 'รีเฟรชรายชื่อ',
+    email: 'อีเมล',
+    name: 'ชื่อ',
+    role: 'สิทธิ์',
+    manage: 'จัดการ',
+    inCollection: 'การ์ดในคลัง',
+    rewardImage: 'รางวัลที่ได้',
+    youReceived: 'คุณได้รับโฟโต้การ์ด',
+    rewardName: 'ชื่อรางวัล',
+    flipCardBtn: 'พลิกดูข้อความหลังการ์ด',
+    decoCardBtn: 'แต่งเคสอวดโซเชียล',
+    downloadPhoto: 'บันทึกรูปต้นฉบับ',
+    close: 'ปิด',
+    viewCollection: 'เปิดดูในแฟ้มสะสม',
+    decoTitle: 'โต๊ะแต่งเคสโฟโต้การ์ด',
+    decoFrameLabel: 'สีเฟรมเคสใส (Toploader):',
+    decoStickerLabel: 'เซตสติกเกอร์มุมการ์ด:',
+    decoNoteLabel: 'ข้อความใต้โพลาลอยด์:',
+    saveDecoBtn: 'บันทึกรูปเคสการ์ด',
+    saveHint: 'กดค้างที่รูป แล้วเลือก',
+    saveAction: '“บันทึกไปยังรูปภาพ”',
+    saveImage: 'รูปที่ต้องการบันทึก',
+    soundToggle: 'เปิด/ปิดเสียง',
+    switchToEnglish: 'เปลี่ยนเป็นภาษาอังกฤษ',
+    switchToThai: 'เปลี่ยนเป็นภาษาไทย',
+    loginFailed: 'เข้าสู่ระบบไม่สำเร็จ',
+    dropRate: 'โอกาสออก {chance}%',
+    all: 'ทั้งหมด',
+    onlyDups: 'เฉพาะใบซ้ำ',
+    emptyCollection: 'ยังไม่มีโฟโต้การ์ดในหน้านี้เลย',
+    drawFirst: 'ไปฉีกซองการ์ดใบแรกกัน!',
+    download: 'บันทึกรูป',
+    drawFailed: 'สุ่มรางวัลไม่สำเร็จ ลองอีกครั้งนะคะ',
+    drawError: 'สุ่มไม่สำเร็จ: {message}',
+    newCard: 'ใบใหม่เข้าแฟ้ม! ✨',
+    duplicateCard: 'การ์ดซ้ำ',
+    collectionIntro: 'การ์ดจากแฟ้มสะสมของคุณ',
+    copiesDrawn: 'มีในแฟ้มแล้ว {count} ใบ (รวมใบนี้)',
+    copiesOwned: 'มีในแฟ้ม {count} ใบ',
+    copyDrawn: 'มีในแฟ้มแล้ว {count} ใบ (รวมใบนี้)',
+    copyOwned: 'มีในแฟ้ม {count} ใบ',
+    preparingFile: 'กำลังเตรียมรูปภาพ...',
+    downloaded: 'บันทึกรูปเรียบร้อยแล้วค่ะ ♡',
+    openedPhoto: 'เปิดรูปในแท็บใหม่แล้ว กดค้างที่รูปเพื่อบันทึกได้เลยค่ะ',
+    enterPlayerEmail: 'กรอกอีเมลผู้เล่นก่อนนะคะ',
+    tokensUpdated: '{email} ตอนนี้มี {count} Token',
+    updateFailed: 'อัปเดตไม่สำเร็จ',
+    connectionFailed: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้',
+    enterAdjustment: 'ระบุจำนวนที่ต้องการเพิ่มหรือลด',
+    select: 'เลือก',
+    selectedPlayer: 'เลือกผู้เล่น: {email}',
+    switchToDark: 'เปิดโหมดมืด',
+    switchToLight: 'เปิดโหมดสว่าง',
+    titleEquippedToast: 'เปลี่ยนฉายาเป็น "{title}" แล้วค่ะ ♡'
+  },
+  en: {
+    sendOtp: 'Send sign-in code',
+    verifyOtp: 'Verify & Enter Atelier',
+    otpLabel: '6-digit email code (expires in 5 minutes)',
+    changeEmail: 'Change email / Request new code',
+    otpSent: 'Code sent! Check your inbox and spam folder.',
+    sessionExpired: 'Session expired. Please sign in again.',
+    deleteOne: 'Recycle (+0.5)',
+    deleting: 'Recycling…',
+    keepLastCopy: 'Keep 1 copy',
+    deleted: 'Recycled! Received {count} tokens.',
+    tagline: 'Cayla’s stream souvenir photocard binder',
+    connected: 'Connected',
+    logout: 'Sign out',
+    loginTitle: 'Enter Cayla’s Photocard Atelier',
+    loginHint: 'Sign in securely with an email code to open your binder.',
+    emailGmail: 'Email (Gmail)',
+    adminPin: '🔐 Admin PIN',
+    adminPinPlaceholder: 'Enter Admin PIN',
+    nickname: 'Stream Chat Nickname',
+    optional: '(optional)',
+    nicknamePlaceholder: 'Name Cayla calls you in chat',
+    checking: 'Checking...',
+    tokenBalance: 'Tickets Left',
+    refreshData: 'Refresh data',
+    navigation: 'Navigation',
+    drawTab: 'Open Pack',
+    collectionTab: 'Binder',
+    milestoneTab: 'Titles & Stickers',
+    tearInstruction: '✂️ Swipe across the top tear strip or tap the pack!',
+    swipeTear: 'Swipe to tear ➔',
+    drawBtnText: 'Quick Open (1 Ticket)',
+    drawAria: 'Tap the pack to draw. Costs 1 token.',
+    drawHint: 'Collect N to SECRET photocards with back-side notes!',
+    insufficientTokens: 'Not enough tokens. Recycle duplicates or contact Admin.',
+    rewardPool: 'Card Pool & Drop Rates',
+    rewardPoolHint: 'Card titles unlock once pulled.',
+    collectionProgress: 'Binder Completion',
+    collected: 'Collected',
+    cardTypes: 'types',
+    seeTitles: 'Titles ➔',
+    progressAria: 'Collected {found} of {total} card types',
+    noRewards: 'No cards in pool yet.',
+    complete: '100% Complete! Legendary Patron unlocked 💎',
+    remaining: '{count} more card types to complete!',
+    yourCollection: 'Your Photocard Binder',
+    collectionHint: 'Recycle 1 duplicate for 0.5 tokens · 2 duplicates = 1 free pack!',
+    bulkRecycle: 'Recycle All Duplicates',
+    bulkConfirm: 'Recycle {count} duplicate cards (keeping 1 of each) for {tokens} tokens?',
+    noDuplicates: 'No duplicate cards to recycle yet.',
+    halfTokenTip: '💡 You have a 0.5 token half-stub! Recycle 1 more duplicate for a full draw!',
+    searchCard: 'Search card name...',
+    sortNewest: 'Newest',
+    sortRarity: 'Highest Rarity',
+    sortCopies: 'Most Copies',
+    milestoneHeading: 'Cayla Stream Titles & Sticker Passport',
+    milestoneSub: 'Complete your binder to unlock stream VIP titles & avatar frames!',
+    equipped: 'Equipped ✓',
+    equipBtn: 'Equip Title',
+    lockedMilestone: 'Reach {pct}% collection to unlock',
+    manageTokens: 'Manage Viewer Tokens',
+    manageTokensHint: 'Pick a viewer below or enter email to adjust tickets.',
+    playerEmail: 'Viewer Email',
+    quickAdjust: 'Quick Adjust',
+    decreaseOne: 'Decrease by 1',
+    increaseOne: 'Increase by 1',
+    customAmount: 'Custom amount, e.g. 20 or -3',
+    updateTokens: 'Update Tokens',
+    users: 'Registered Viewers',
+    refreshUsers: 'Refresh list',
+    email: 'Email',
+    name: 'Name',
+    role: 'Role',
+    manage: 'Manage',
+    inCollection: 'In Binder',
+    rewardImage: 'Your reward',
+    youReceived: 'You pulled',
+    rewardName: 'Reward name',
+    flipCardBtn: 'Flip to Back Note',
+    decoCardBtn: 'Deco Toploader',
+    downloadPhoto: 'Save Original',
+    close: 'Close',
+    viewCollection: 'View in Binder',
+    decoTitle: 'Toploader Deco Booth',
+    decoFrameLabel: 'Toploader Frame Color:',
+    decoStickerLabel: 'Sticker Pack:',
+    decoNoteLabel: 'Polaroid Caption:',
+    saveDecoBtn: 'Download Deco Card',
+    saveHint: 'Touch and hold the image, then tap',
+    saveAction: '“Save to Photos”',
+    saveImage: 'Photo to save',
+    soundToggle: 'Toggle sound',
+    switchToEnglish: 'Switch to English',
+    switchToThai: 'Switch to Thai',
+    loginFailed: 'Unable to sign in.',
+    dropRate: 'Drop rate: {chance}%',
+    all: 'All',
+    onlyDups: 'Duplicates',
+    emptyCollection: 'No photocards match this filter yet.',
+    drawFirst: 'Tear open your first pack!',
+    download: 'Save',
+    drawFailed: 'Unable to draw a card. Please try again.',
+    drawError: 'Draw failed: {message}',
+    newCard: 'New Card! ✨',
+    duplicateCard: 'Duplicate',
+    collectionIntro: 'From your binder',
+    copiesDrawn: 'Owned: {count} copies (including this)',
+    copiesOwned: '{count} copies in binder',
+    copyDrawn: 'Owned: {count} copy (including this)',
+    copyOwned: '{count} copy in binder',
+    preparingFile: 'Preparing image...',
+    downloaded: 'Saved! Check your gallery or Downloads ♡',
+    openedPhoto: 'Opened in new tab. Hold or right-click to save.',
+    enterPlayerEmail: 'Enter viewer email first.',
+    tokensUpdated: '{email} now has {count} tokens.',
+    updateFailed: 'Unable to update tokens.',
+    connectionFailed: 'Unable to connect to server.',
+    enterAdjustment: 'Enter an amount to add or subtract.',
+    select: 'Select',
+    selectedPlayer: 'Selected: {email}',
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode',
+    titleEquippedToast: 'Equipped title: "{title}" ♡'
+  }
+};
+
+const RARITY_INFO = {
+  N: { code: 'N', label: 'N · Normal', short: 'N', rank: 1 },
+  R: { code: 'R', label: 'R · Rare', short: 'R', rank: 2 },
+  SR: { code: 'SR', label: 'SR · Super Rare', short: 'SR', rank: 3 },
+  SSR: { code: 'SSR', label: 'SSR · Super Super Rare', short: 'SSR', rank: 4 },
+  UR: { code: 'UR', label: 'UR · Ultra Rare', short: 'UR', rank: 5 },
+  SECRET: { code: 'SECRET', label: '✨ SECRET', short: 'SECRET', rank: 6 }
+};
+function getRarityMeta(r) {
+  const k = (r || 'N').toString().trim().toUpperCase();
+  return RARITY_INFO[k] || { code: 'N', label: k, short: k, rank: 1 };
+}
+
+let currentLanguage = localStorage.getItem('gacha_language') === 'en' ? 'en' : 'th';
+let currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+let currentRewardView = null;
+
+let state = {
+  user: null,
+  sessionToken: '',
+  adminPin: '',
+  rewards: [],
+  history: [],
+  isDrawing: false,
+  lastDrawnReward: null,
+  tab: 'gacha',
+  filter: 'ALL',
+  equippedPct: null
+};
+
+function t(key, params = {}) {
+  const text = TRANSLATIONS[currentLanguage][key] ?? TRANSLATIONS.th[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (m, name) => String(params[name] ?? m));
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- THEME & LANGUAGE ---------- */
+function updateThemeButton() {
+  const dark = currentTheme === 'dark';
+  const btn = document.getElementById('themeBtn');
+  const label = t(dark ? 'switchToLight' : 'switchToDark');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+  btn.setAttribute('aria-pressed', String(dark));
+  btn.innerHTML = dark
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+    : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 13A8.8 8.8 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg>';
+}
+function setTheme(theme) {
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  try { localStorage.setItem('gacha_theme', currentTheme); } catch (e) {}
+  updateThemeButton();
+}
+function toggleTheme() { setTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'th' ? 'en' : 'th';
+  localStorage.setItem('gacha_language', currentLanguage);
+  applyLanguage();
+}
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+  updateThemeButton();
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  ['placeholder', 'aria-label', 'title', 'alt'].forEach(attr => {
+    document.querySelectorAll(`[data-i18n-${attr}]`).forEach(el => { el.setAttribute(attr, t(el.getAttribute(`data-i18n-${attr}`))); });
+  });
+  const langBtn = document.getElementById('languageBtn');
+  langBtn.setAttribute('aria-label', t(currentLanguage === 'th' ? 'switchToEnglish' : 'switchToThai'));
+  langBtn.setAttribute('title', currentLanguage === 'th' ? 'English' : 'ไทย');
+  const loginBtn = document.getElementById('loginSubmitBtn');
+  loginBtn.textContent = t(loginBtn.disabled ? 'checking' : loginChallenge ? 'verifyOtp' : 'sendOtp');
+
+  if (state.user) {
+    renderRewardPool();
+    renderHistory();
+    renderMilestones();
+  } else {
+    renderCollectionProgress();
+  }
+  if (currentRewardView) {
+    renderRewardDetails(currentRewardView.reward, currentRewardView.celebrate, currentRewardView.details);
+  }
+}
+
+/* ---------- SOUND & POINTER FX (OPTIMIZED) ---------- */
+let soundOn = localStorage.getItem('gacha_sound') !== 'off', AC = null;
+const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
+let reduceMotion = motionPref.matches;
+motionPref.addEventListener?.('change', e => { reduceMotion = e.matches; initAmbientScene(); });
+
+function ac() {
+  if (!soundOn) return null;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {}
+  return AC;
+}
+function tone(f, delay = 0, d = .15, type = 'sine', v = .11, f2) {
+  const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain(), n = c.currentTime + delay;
+  o.type = type; o.frequency.setValueAtTime(f, n);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + d);
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + .01); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+  o.connect(g).connect(c.destination); o.start(n); o.stop(n + d + .02);
+}
+const sfx = {
+  click() { tone(880, 0, .05, 'triangle', .07, 520); },
+  tearStep() { tone(1200 + Math.random() * 700, 0, .035, 'sawtooth', .03, 700); },
+  tearOpen() { for (let i = 0; i < 6; i++) tone(900 + i * 180, i * .03, .08, 'triangle', .08, 1900); },
+  rattle() { for (let i = 0; i < 8; i++) tone(340 + Math.random() * 200, i * .11, .06, 'triangle', .045); },
+  reveal(code) {
+    const n = { N: 1, R: 2, SR: 3, SSR: 4, UR: 5, SECRET: 6 }[code] || 1;
+    const sc = [523, 659, 784, 1047, 1319, 1568];
+    for (let i = 0; i < n; i++) tone(sc[i], .04 + i * .085, .5, 'triangle', .13);
+    if (n >= 4) { tone(110, 0, .55, 'sine', .24, 48); }
+  },
+  error() { tone(150, 0, .24, 'sawtooth', .08, 95); }
+};
+function updateSoundBtn() { document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇'; }
+function toggleSound() {
+  soundOn = !soundOn; localStorage.setItem('gacha_sound', soundOn ? 'on' : 'off');
+  updateSoundBtn(); if (soundOn) sfx.click();
+}
+
+function appendPointerEffect(el, life) {
+  const layer = document.getElementById('pointerFxLayer');
+  if (!layer || reduceMotion) return;
+  while (layer.childElementCount >= 24) layer.firstElementChild.remove();
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), life + 80);
+}
+function createPointerParticle(x, y, dx, dy, size, life, colorIdx, shape = 'heart') {
+  const p = document.createElement('span');
+  p.className = shape === 'heart' ? 'cursor-heart' : 'cursor-star';
+  p.textContent = shape === 'heart' ? '♥︎' : '✦';
+  p.style.cssText = `left:${x}px;top:${y}px;--dx:${dx}px;--dy:${dy}px;--size:${size}px;--life:${life}ms;--star-color:var(--trail-${colorIdx})`;
+  appendPointerEffect(p, life);
+}
+let lastTrail = 0;
+document.addEventListener('pointermove', e => {
+  if (reduceMotion || document.hidden || e.pointerType === 'touch') return;
+  const now = performance.now();
+  if (now - lastTrail < 75) return;
+  lastTrail = now;
+  createPointerParticle(e.clientX, e.clientY, (Math.random() - .5) * 26, 20 + Math.random() * 22, 13 + Math.random() * 7, 880, Math.floor(Math.random() * 3), 'heart');
+}, { passive: true });
+document.addEventListener('pointerdown', e => {
+  if (e.button !== undefined && e.button !== 0) return;
+  const b = e.target.closest('button');
+  if (!b || !b.disabled) sfx.click();
+  if (!reduceMotion) {
+    const r = document.createElement('span'); r.className = 'ring'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    appendPointerEffect(r, 600);
+  }
+}, { passive: true });
+
+function initAmbientScene() {
+  const stars = document.getElementById('nightStars'), meteors = document.getElementById('shootingStars');
+  stars.replaceChildren(); meteors.replaceChildren();
+  const count = matchMedia('(max-width: 640px)').matches ? 16 : 24;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span'); s.className = 'sky-star';
+    s.style.cssText = `left:${Math.random() * 98}%;top:${Math.random() * 96}%;--size:${1.5 + Math.random() * 2}px;--duration:${3 + Math.random() * 4}s;--delay:${-Math.random() * 6}s`;
+    stars.appendChild(s);
+  }
+  if (reduceMotion) return;
+  [[88, 12, 12, -2], [74, 34, 16, -7], [96, 52, 14, -4]].forEach(([l, tp, cyc, del]) => {
+    const m = document.createElement('span'); m.className = 'shooting-star';
+    m.style.cssText = `left:${l}%;top:${tp}%;--cycle:${cyc}s;--delay:${del}s`;
+    meteors.appendChild(m);
+  });
+}
+
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('effects-paused', document.hidden);
+});
+
+/* ---------- SWIPE-TO-TEAR FOIL PACK & 3D PACK TILT ---------- */
+function initBoosterInteractions() {
+  const strip = document.getElementById('packTearStrip');
+  const fill = document.getElementById('tearFill');
+  const wrap = document.getElementById('boosterWrap');
+  const glow = document.getElementById('packUnderGlow');
+  let dragging = false, startX = 0, lastSoundStep = 0;
+
+  strip.addEventListener('pointerdown', e => {
+    if (state.isDrawing || !state.user || state.user.tokens < 1) {
+      if (state.user && state.user.tokens < 1) showToast(t('insufficientTokens'), true);
+      return;
+    }
+    dragging = true;
+    startX = e.clientX;
+    lastSoundStep = 0;
+    strip.setPointerCapture(e.pointerId);
+    wrap.classList.remove('float-pack');
+    glow.style.opacity = '0.85';
+  });
+
+  strip.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const rect = strip.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(100, ((e.clientX - startX) / (rect.width * 0.68)) * 100));
+    fill.style.width = pct + '%';
+    strip.style.transform = `translateX(${pct * 0.18}px) rotate(${pct * 0.08}deg)`;
+    if (pct - lastSoundStep > 18) { lastSoundStep = pct; sfx.tearStep(); }
+    if (pct >= 96) {
+      dragging = false;
+      sfx.tearOpen();
+      strip.classList.add('torn');
+      handleDraw(true);
+    }
+  });
+
+  const cancelTear = () => {
+    if (!dragging) return;
+    dragging = false;
+    fill.style.width = '0%';
+    strip.style.transform = '';
+    glow.style.opacity = '0';
+    wrap.classList.add('float-pack');
+  };
+  strip.addEventListener('pointerup', cancelTear);
+  strip.addEventListener('pointercancel', cancelTear);
+
+  wrap.addEventListener('pointermove', e => {
+    if (dragging || reduceMotion || state.isDrawing) return;
+    const r = wrap.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 16;
+    wrap.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  wrap.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
+
+  const modalStage = document.getElementById('modalTiltStage');
+  const holo = document.getElementById('modalHoloLayer');
+  let tiltRaf = 0;
+  modalStage.addEventListener('pointermove', e => {
+    if (reduceMotion || tiltRaf) return;
+    const cx = e.clientX, cy = e.clientY;
+    tiltRaf = requestAnimationFrame(() => {
+      tiltRaf = 0;
+      if (document.getElementById('modalFlipInner').classList.contains('is-flipped')) return;
+      const r = modalStage.getBoundingClientRect();
+      const px = ((cx - r.left) / r.width) * 100;
+      const py = ((cy - r.top) / r.height) * 100;
+      modalStage.style.transform = `rotateX(${((py - 50) / 50) * -9}deg) rotateY(${((px - 50) / 50) * 10}deg)`;
+      holo.style.setProperty('--hx', px.toFixed(1) + '%');
+      holo.style.setProperty('--hy', py.toFixed(1) + '%');
+    });
+  }, { passive: true });
+  modalStage.addEventListener('pointerleave', () => {
+    if (tiltRaf) { cancelAnimationFrame(tiltRaf); tiltRaf = 0; }
+    modalStage.style.transform = '';
+  });
+}
+
+function resetTearStrip() {
+  const strip = document.getElementById('packTearStrip');
+  const fill = document.getElementById('tearFill');
+  const glow = document.getElementById('packUnderGlow');
+  const wrap = document.getElementById('boosterWrap');
+  if (!strip) return;
+  strip.classList.remove('torn');
+  strip.style.transform = '';
+  fill.style.width = '0%';
+  glow.style.opacity = '0';
+  wrap.classList.add('float-pack');
+}
+
+/* ---------- TOAST ---------- */
+function showToast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-3 rounded-2xl text-sm font-semibold shadow-2xl border-2 max-w-[90vw] pop';
+  el.style.background = isError ? '#ffe8ee' : 'var(--card-bg)';
+  el.style.borderColor = isError ? '#f28da8' : 'var(--berry)';
+  el.style.color = isError ? '#9e2a4b' : 'var(--ink)';
+  if (isError) sfx.error();
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.add('hidden'), 3600);
+}
+
+/* ---------- BACKEND API & AUTH ---------- */
+const AUTH_STORAGE = 'cayla_auth_session_v1';
+let loginChallenge = null, authGeneration = 0, deleteOperation = null;
+
+async function callServer(payload) {
+  const token = state.sessionToken;
+  const request = { ...payload, sessionToken: token || '' };
+  let result;
+  if (typeof google !== 'undefined' && google.script?.run) {
+    result = await new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).apiHandler(request));
+  } else {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(request),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Server unavailable');
+      result = await response.json();
+    } finally { clearTimeout(timer); }
+  }
+  if (result.code === 'AUTH_EXPIRED' && token === state.sessionToken) {
+    logout(false);
+    showToast(t('sessionExpired'), true);
+  }
+  return result;
+}
+
+function checkAdminEmailInput() {
+  const email = document.getElementById('emailInput').value.trim().toLowerCase();
+  const box = document.getElementById('adminPinBox');
+  if (SUPER_ADMIN_EMAILS.includes(email)) box.classList.remove('hidden');
+  else { box.classList.add('hidden'); document.getElementById('adminPinInput').value = ''; }
+}
+
+function resetLoginChallenge() {
+  loginChallenge = null;
+  document.getElementById('otpBox').classList.add('hidden');
+  document.getElementById('otpInput').value = '';
+  document.getElementById('otpInput').required = false;
+  ['emailInput', 'nameInput', 'adminPinInput'].forEach(id => document.getElementById(id).disabled = false);
+  document.getElementById('adminPinInput').value = '';
+  document.getElementById('loginSubmitBtn').textContent = t('sendOtp');
+}
+
+function applyAccount(response) {
+  state.user = response.user;
+  state.rewards = response.rewards || [];
+  state.history = response.inventory || [];
+  state.adminPin = '';
+  renderApp();
+}
+
+async function handleLogin(event) {
+  event.preventDefault();
+  const button = document.getElementById('loginSubmitBtn');
+  if (button.disabled) return;
+  const generation = authGeneration;
+  button.disabled = true; button.textContent = t('checking');
+  try {
+    const payload = loginChallenge
+      ? { action: 'verifyOtp', challengeId: loginChallenge, otp: document.getElementById('otpInput').value.trim() }
+      : { action: 'requestOtp', email: document.getElementById('emailInput').value.trim().toLowerCase(), name: document.getElementById('nameInput').value.trim(), adminPin: document.getElementById('adminPinInput').value };
+    const response = await callServer(payload);
+    if (generation !== authGeneration) return;
+    document.getElementById('adminPinInput').value = '';
+    if (response.status === 'otp_required') {
+      loginChallenge = response.challengeId;
+      ['emailInput', 'nameInput', 'adminPinInput'].forEach(id => document.getElementById(id).disabled = true);
+      document.getElementById('otpBox').classList.remove('hidden');
+      document.getElementById('otpInput').required = true;
+      document.getElementById('otpInput').focus();
+      showToast(t('otpSent'));
+    } else if (response.status === 'success' && response.sessionToken) {
+      state.sessionToken = response.sessionToken;
+      localStorage.setItem(AUTH_STORAGE, JSON.stringify({ token: response.sessionToken, expires: response.expiresAt }));
+      resetLoginChallenge();
+      applyAccount(response);
+    } else {
+      if (response.status === 'require_admin_pin') document.getElementById('adminPinBox').classList.remove('hidden');
+      showToast(response.message || t('loginFailed'), true);
+    }
+  } catch (err) {
+    if (generation === authGeneration) showToast(t('connectionFailed'), true);
+  } finally {
+    button.disabled = false;
+    button.textContent = t(loginChallenge ? 'verifyOtp' : 'sendOtp');
+  }
+}
+
+async function restoreSession() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(AUTH_STORAGE) || 'null');
+    if (!saved || saved.expires <= Date.now()) { localStorage.removeItem(AUTH_STORAGE); return; }
+    state.sessionToken = saved.token;
+    const generation = authGeneration;
+    const response = await callServer({ action: 'getUser' });
+    if (generation === authGeneration && response.status === 'success') applyAccount(response);
+  } catch (e) { logout(false); }
+}
+
+async function refreshUserData() {
+  if (!state.user) return;
+  const token = state.sessionToken, btn = document.getElementById('refreshBtn');
+  btn.disabled = true; btn.classList.add('spin');
+  try {
+    const res = await callServer({ action: 'getUser' });
+    if (token === state.sessionToken && res.status === 'success') applyAccount(res);
+  } catch (e) { showToast(t('connectionFailed'), true); }
+  finally { btn.disabled = false; btn.classList.remove('spin'); }
+}
+
+function logout(revoke = true) {
+  if (revoke && state.sessionToken) callServer({ action: 'logout' }).catch(() => {});
+  authGeneration++;
+  state.user = null; state.sessionToken = ''; state.adminPin = ''; state.history = []; state.rewards = [];
+  state.tab = 'gacha'; state.isDrawing = false; state.lastDrawnReward = null;
+  currentRewardView = null;
+  localStorage.removeItem(AUTH_STORAGE);
+  localStorage.removeItem(STORAGE_KEY_USER); localStorage.removeItem(STORAGE_KEY_PIN);
+  resetLoginChallenge(); closeRewardModal(); closeDecoBooth();
+  ['appSection', 'logoutBtn', 'tabBtn-admin', 'adminBadge'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  setAdminUI(false);
+  document.getElementById('loginSection').classList.remove('hidden');
+  document.getElementById('historyGrid').innerHTML = '';
+}
+
+function setAdminUI(on) {
+  state.isAdmin = on;
+  const b = document.getElementById('tabBtn-admin');
+  b.hidden = !on; b.classList.toggle('hidden', !on); b.style.display = on ? '' : 'none';
+  document.getElementById('adminBadge').classList.toggle('hidden', !on);
+  if (!on) document.getElementById('tab-admin').classList.add('hidden');
+}
+
+/* ---------- APP RENDERING & MILESTONE SYSTEM (CLEAN SINGLE DEFINITIONS) ---------- */
+function getCollectionStats() {
+  const total = state.rewards.length;
+  const found = state.rewards.filter(r => !!r.unlocked || getRewardCopies(r) > 0).length;
+  const pct = total > 0 ? Number((found / total * 100).toFixed(1)) : 0;
+  return { total, found, pct };
+}
+
+function getUnlockedMilestone(pct) {
+  let highest = MILESTONES[0];
+  for (const m of MILESTONES) { if (pct >= m.pct) highest = m; }
+  return highest;
+}
+
+async function claimMilestoneReward(pct) {
+  if (!state.user) return;
+  try {
+    const res = await callServer({ action: 'claimMilestone', pct });
+    if (res.status === 'success') {
+      applyAccount(res);
+      showToast(`🎉 รับโบนัสฉายาฟรี +${res.earnedTokens} Token เรียบร้อยแล้วค่ะ!`);
+    } else {
+      showToast(res.message || t('connectionFailed'), true);
+    }
+  } catch (e) {
+    showToast(t('connectionFailed'), true);
+  }
+}
+
+async function equipMilestone(pct) {
+  const { pct: currentPct } = getCollectionStats();
+  if (currentPct < pct) return;
+  state.equippedPct = pct;
+  try { localStorage.setItem('cayla_equipped_pct_' + (state.user?.email || ''), String(pct)); } catch (e) {}
+  renderUserIdentity();
+  renderMilestones();
+  const m = MILESTONES.find(x => x.pct === pct) || MILESTONES[0];
+  showToast(t('titleEquippedToast', { title: currentLanguage === 'en' ? m.en : m.th }));
+  if (state.sessionToken) {
+    callServer({ action: 'saveMilestoneTitle', pct }).then(res => {
+      if (res.status === 'success' && res.user) state.user = res.user;
+    }).catch(() => {});
+  }
+}
+
+function renderUserIdentity() {
+  if (!state.user) return;
+  if (state.user.equippedPct !== null && state.user.equippedPct !== undefined) {
+    try { localStorage.setItem('cayla_equipped_pct_' + state.user.email, String(state.user.equippedPct)); } catch (e) {}
+  }
+  const { pct } = getCollectionStats();
+  const savedRaw = localStorage.getItem('cayla_equipped_pct_' + state.user.email);
+  const savedPct = Number(savedRaw);
+  let active = getUnlockedMilestone(pct);
+  if (savedRaw !== null && !isNaN(savedPct) && pct >= savedPct) {
+    active = MILESTONES.find(m => m.pct === savedPct) || active;
+    state.equippedPct = active.pct;
+  } else {
+    state.equippedPct = active.pct;
+  }
+  const wrap = document.getElementById('avatarWrap');
+  wrap.className = 'avatar-wrap ' + active.frameClass;
+  document.getElementById('avatarFrameEmoji').textContent = active.icon;
+  document.getElementById('userTitleBadge').textContent = currentLanguage === 'en' ? active.en : active.th;
+}
+
+function renderMilestones() {
+  const { pct, found, total } = getCollectionStats();
+  document.getElementById('milestoneSummaryBadge').textContent = `${found}/${total} (${pct}%)`;
+  const claimedList = Array.isArray(state.user?.claimedMilestones) ? state.user.claimedMilestones : [];
+  const grid = document.getElementById('milestoneGrid');
+
+  grid.innerHTML = MILESTONES.map(m => {
+    const unlocked = pct >= m.pct;
+    const isEquipped = state.equippedPct === m.pct;
+    const bonus = BONUS_MAP[m.pct] || 0;
+    const isClaimed = claimedList.includes(m.pct);
+    const title = currentLanguage === 'en' ? m.en : m.th;
+    const desc = currentLanguage === 'en' ? m.descEn : m.descTh;
+
+    return `<div class="p-4 rounded-2xl border-2 flex items-start gap-3.5 transition" style="background:${unlocked ? 'var(--card-bg)' : 'var(--surface)'};border-color:${isEquipped ? 'var(--berry)' : 'var(--line)'};opacity:${unlocked ? '1' : '.68'}">
+      <div class="avatar-wrap ${m.frameClass} !w-14 !h-14 text-2xl">${unlocked ? m.icon : '🔒'}</div>
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-num text-xs font-extrabold px-2 py-0.5 rounded-full" style="background:var(--berry-soft);color:var(--berry-dark)">${m.pct}%</span>
+          <div class="flex flex-wrap gap-1.5">
+            ${bonus > 0 && unlocked && !isClaimed
+              ? `<button type="button" onclick="claimMilestoneReward(${m.pct})" class="btn-berry !py-1 !px-2.5 !text-xs">🎁 รับฟรี +${bonus} Token</button>`
+              : bonus > 0 && isClaimed
+                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--sage-soft);color:var(--sage)">รับ +${bonus} Token แล้ว ✓</span>`
+                : ''}
+            ${unlocked
+              ? `<button type="button" onclick="equipMilestone(${m.pct})" class="${isEquipped ? 'btn-berry !py-1 !px-3 !text-xs' : 'btn-cream !py-1 !px-3 !text-xs'}">${esc(t(isEquipped ? 'equipped' : 'equipBtn'))}</button>`
+              : `<span class="text-[11px] font-semibold" style="color:var(--muted)">${esc(t('lockedMilestone', { pct: m.pct }))}</span>`}
+          </div>
+        </div>
+        <h4 class="font-hand font-bold text-base mt-1.5">${esc(title)}</h4>
+        <p class="text-xs mt-0.5" style="color:var(--muted)">${esc(desc)}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderApp() {
+  document.getElementById('loginSection').classList.add('hidden');
+  document.getElementById('appSection').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  const u = state.user;
+  document.getElementById('displayUserName').textContent = u.name;
+  document.getElementById('displayUserEmail').textContent = u.email;
+  document.getElementById('userAvatar').textContent = (u.name || u.email)[0].toUpperCase();
+  updateTokenUI(u.tokens);
+  const isAdmin = u.role === 'admin' && ADMIN_EMAILS.includes(u.email);
+  setAdminUI(isAdmin);
+  if (isAdmin) loadAllUsersForAdmin();
+  renderRewardPool();
+  renderHistory();
+  renderUserIdentity();
+  renderMilestones();
+  resetTearStrip();
+  switchTab(!isAdmin && state.tab === 'admin' ? 'gacha' : state.tab);
+}
+
+function updateTokenUI(tokens) {
+  state.user.tokens = Number(tokens) || 0;
+  document.getElementById('tokenBalance').textContent = state.user.tokens;
+  const none = state.user.tokens < 1;
+  document.getElementById('gachaCapsule').disabled = none;
+  document.getElementById('quickDrawBtn').disabled = none;
+  document.getElementById('insufficientWarning').classList.toggle('hidden', !none);
+  const hasHalf = Math.abs((state.user.tokens % 1) - 0.5) < 0.01;
+  document.getElementById('halfTokenBanner').classList.toggle('hidden', !hasHalf);
+}
+
+function goToGacha() {
+  if (state.user) switchTab('gacha');
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+}
+
+function switchTab(name) {
+  if (name === 'admin' && (!state.user || !state.isAdmin || !state.sessionToken)) return;
+  state.tab = name;
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.querySelectorAll('.binder-tab').forEach(b => b.classList.remove('on'));
+  document.getElementById('tabBtn-' + name)?.classList.add('on');
+}
+
+/* ---------- POOL & BINDER COLLECTION ---------- */
+function matchesReward(entry, reward) {
+  const entryId = entry.rewardId, rewardId = reward.id;
+  if (entryId != null && String(entryId) !== '' && rewardId != null && String(rewardId) !== '') {
+    return String(entryId) === String(rewardId);
+  }
+  const entryName = String(entry.rewardName || '').trim();
+  const rewardName = String(reward.name || '').trim();
+  return !!rewardName && entryName === rewardName && getRarityMeta(entry.rarity).code === getRarityMeta(reward.rarity).code;
+}
+function getRewardCopies(reward) { return state.history.filter(entry => matchesReward(entry, reward)).length; }
+
+function renderCollectionProgress() {
+  const { total, found, pct } = getCollectionStats();
+  document.getElementById('collectionFound').textContent = found;
+  document.getElementById('collectionTotal').textContent = total;
+  document.getElementById('collectionPercent').textContent = pct + '%';
+  document.getElementById('collectionProgressFill').style.width = pct + '%';
+  const progress = document.getElementById('collectionProgress');
+  progress.setAttribute('aria-valuenow', pct);
+  progress.setAttribute('aria-valuetext', t('progressAria', { found, total }));
+  document.getElementById('collectionProgressHint').textContent = total === 0
+    ? t('noRewards') : found === total ? t('complete') : t('remaining', { count: total - found });
+}
+
+function renderRewardPool() {
+  renderCollectionProgress();
+  if (state.user) renderUserIdentity();
+  const total = state.rewards.reduce((s, i) => s + Number(i.weight || 0), 0);
+  const got = new Set(state.history.map(h => (h.rewardName || '').trim()));
+  document.getElementById('rewardPoolList').innerHTML = state.rewards.map(item => {
+    const chance = Number((total > 0 ? Number(item.weight) / total * 100 : 0).toFixed(3));
+    const ok = item.unlocked !== undefined ? !!item.unlocked : got.has((item.name || '').trim());
+    const m = getRarityMeta(item.rarity);
+    return `<div class="r-${m.code} flex items-center gap-3 p-2.5 rounded-xl border-2" style="border-color:var(--line);background:${ok ? 'var(--card-bg)' : 'var(--surface)'}">
+      <span class="chip shrink-0 w-14 text-center" title="${esc(m.label)}">${esc(m.short)}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-sm truncate ${ok ? 'font-bold' : 'font-bold tracking-[.25em] opacity-60'}">${ok ? esc(item.name) : '???'}</p>
+        <p class="text-[11px]" style="color:var(--muted)">${esc(t('dropRate', { chance }))}</p>
+      </div>
+      <span class="text-sm" style="color:var(--berry)">${ok ? '✦' : '🔒'}</span>
+    </div>`;
+  }).join('');
+}
+
+function fmtTime(ts) {
+  const raw = String(ts).replace(/\s*\(.*\)\s*$/, '');
+  let d = new Date(raw);
+  if (isNaN(d)) d = new Date(raw.replace(' ', 'T'));
+  return isNaN(d) ? ts : d.toLocaleString(currentLanguage === 'en' ? 'en-GB' : 'th-TH', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function setFilter(f) { state.filter = f; renderHistory(); }
+
+function getHistoryGroups() {
+  const groups = [];
+  state.history.forEach((entry, i) => {
+    const reward = { id: entry.rewardId, name: entry.rewardName, rarity: entry.rarity };
+    const group = groups.find(item => matchesReward(item, reward));
+    if (group) group.copies++;
+    else groups.push({ ...entry, i, copies: 1 });
+  });
+  return groups;
+}
+
+function renderHistory() {
+  const groups = getHistoryGroups();
+  document.getElementById('historyCount').textContent = groups.length;
+  const totalDuplicates = groups.reduce((sum, g) => sum + Math.max(0, g.copies - 1), 0);
+  document.getElementById('dupCountBadge').textContent = totalDuplicates;
+
+  const codes = ['ALL', 'DUPS', ...Object.keys(RARITY_INFO).filter(k => state.history.some(h => getRarityMeta(h.rarity).code === k))];
+  document.getElementById('rarityFilter').innerHTML = codes.map(c => {
+    const label = c === 'ALL' ? t('all') : c === 'DUPS' ? t('onlyDups') : c;
+    const active = state.filter === c;
+    return `<button onclick="setFilter('${c}')" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? 'text-white' : ''}" style="background:${active ? 'var(--berry)' : 'var(--surface)'};border-color:${active ? 'var(--berry-dark)' : 'var(--line)'}">${esc(label)}</button>`;
+  }).join('');
+
+  const q = (document.getElementById('collectionSearch')?.value || '').trim().toLowerCase();
+  const sortMode = document.getElementById('collectionSort')?.value || 'newest';
+
+  let list = groups.filter(h => {
+    if (state.filter === 'DUPS' && h.copies <= 1) return false;
+    if (state.filter !== 'ALL' && state.filter !== 'DUPS' && getRarityMeta(h.rarity).code !== state.filter) return false;
+    if (q && !String(h.rewardName || '').toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (sortMode === 'rarity') list.sort((a, b) => getRarityMeta(b.rarity).rank - getRarityMeta(a.rarity).rank);
+  else if (sortMode === 'copies') list.sort((a, b) => b.copies - a.copies);
+
+  const grid = document.getElementById('historyGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-span-full text-center py-14" style="color:var(--muted)">
+      <p class="text-5xl mb-3">📖</p>
+      <p class="text-sm font-semibold">${esc(t('emptyCollection'))}</p>
+      <button onclick="switchTab('gacha')" class="btn-berry mt-4 px-5 py-2.5 text-sm">${esc(t('drawFirst'))}</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(h => {
+    const m = getRarityMeta(h.rarity);
+    return `<div class="toploader r-${m.code}">
+      <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-black/5 cursor-pointer" onclick="previewHistory(${h.i})">
+        <img src="${esc(normalizeImageUrl(h.imageUrl, true))}" alt="${esc(h.rewardName)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+        <span class="chip absolute top-2 left-2 shadow">${esc(m.short)}</span>
+        ${h.copies > 1 ? `<span class="copy-count">x${h.copies}</span>` : ''}
+      </div>
+      <div class="pt-2.5 px-1">
+        <h4 class="font-hand font-bold text-sm truncate">${esc(h.rewardName)}</h4>
+        <p class="text-[11px] truncate" style="color:var(--muted)">${esc(fmtTime(h.timestamp))}</p>
+        <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+          <button data-i="${h.i}" onclick="downloadFromHistory(this)" class="btn-cream !py-1.5 !px-2 !text-[11px]">📥 ${esc(t('download'))}</button>
+          <button type="button" onclick="previewHistory(${h.i}, true)" class="btn-cream !py-1.5 !px-2 !text-[11px]">🎀 แต่งเคส</button>
+        </div>
+        <button type="button" data-delete-card data-i="${h.i}" onclick="deleteOwnedCard(this)" class="btn-cream w-full mt-1.5 !py-1.5 !text-[11px]" ${h.copies <= 1 ? 'disabled' : ''}>${esc(t(h.copies <= 1 ? 'keepLastCopy' : 'deleteOne'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+  updateDeleteButtons();
+}
+
+function updateDeleteButtons() {
+  const busy = !!deleteOperation && deleteOperation.token === state.sessionToken;
+  document.querySelectorAll('button[data-delete-card]').forEach(button => {
+    const entry = state.history[Number(button.dataset.i)];
+    const reward = entry && { id: entry.rewardId, name: entry.rewardName, rarity: entry.rarity };
+    const copies = reward ? getRewardCopies(reward) : 0;
+    const active = busy && entry && matchesReward(entry, deleteOperation.reward);
+    button.disabled = busy || copies <= 1;
+    const label = t(active ? 'deleting' : copies <= 1 ? 'keepLastCopy' : 'deleteOne');
+    button.innerHTML = active ? '<span class="delete-spinner"></span> ' + esc(label) : '♻️ ' + esc(label);
+  });
+}
+
+async function deleteOwnedCard(button) {
+  if (!state.user || button.disabled || state.isDrawing || (deleteOperation && deleteOperation.token === state.sessionToken)) return;
+  const item = state.history[Number(button.dataset.i)], token = state.sessionToken;
+  if (!item) return;
+  const reward = { id: item.rewardId, name: item.rewardName, rarity: item.rarity };
+  if (getRewardCopies(reward) <= 1) { showToast(t('keepLastCopy'), true); updateDeleteButtons(); return; }
+  const op = { token, reward };
+  deleteOperation = op;
+  updateDeleteButtons();
+  try {
+    const res = await callServer({ action: 'deleteInventoryItem', rewardId: item.rewardId, rewardName: item.rewardName, rarity: item.rarity, count: 1, requestId: crypto.randomUUID() });
+    if (token !== state.sessionToken) return;
+    if (res.status === 'success') { applyAccount(res); showToast(t('deleted', { count: res.earnedTokens || 0.5 })); }
+    else showToast(res.code === 'LAST_COPY' ? t('keepLastCopy') : (res.message || t('connectionFailed')), true);
+  } catch (e) { if (token === state.sessionToken) showToast(t('connectionFailed'), true); }
+  finally { if (deleteOperation === op) deleteOperation = null; updateDeleteButtons(); }
+}
+
+async function handleBulkRecycle() {
+  if (!state.user || state.isDrawing || deleteOperation) return;
+  const groups = getHistoryGroups().filter(g => g.copies > 1);
+  const totalExtra = groups.reduce((s, g) => s + (g.copies - 1), 0);
+  if (!totalExtra) return showToast(t('noDuplicates'), true);
+  if (!confirm(t('bulkConfirm', { count: totalExtra, tokens: totalExtra * 0.5 }))) return;
+
+  const btn = document.getElementById('bulkRecycleBtn');
+  btn.disabled = true;
+  try {
+    const res = await callServer({ action: 'recycleAllDuplicates', requestId: crypto.randomUUID() });
+    if (res.status === 'success') {
+      applyAccount(res);
+      showToast(t('deleted', { count: res.earnedTokens || (totalExtra * 0.5) }));
+    } else {
+      showToast(res.message || t('connectionFailed'), true);
+    }
+  } catch (e) {
+    showToast(t('connectionFailed'), true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ---------- DRAW & REVEAL MODAL ---------- */
+function preloadImage(src, ms) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = img.onerror = () => resolve();
+    setTimeout(resolve, ms);
+    img.src = src;
+  });
+}
+
+async function handleDraw(fromSwipe = false) {
+  if (state.isDrawing || !state.user || state.user.tokens < 1) return;
+  state.isDrawing = true;
+  const drawSession = state.sessionToken;
+  const cap = document.getElementById('gachaCapsule'), emoji = document.getElementById('capsuleEmoji');
+  cap.disabled = true;
+  document.getElementById('quickDrawBtn').disabled = true;
+  if (!fromSwipe) document.getElementById('packTearStrip').classList.add('torn');
+  cap.classList.add('shake'); emoji.textContent = '✨'; sfx.rattle();
+
+  try {
+    const [res] = await Promise.all([callServer({ action: 'draw', email: state.user.email }), new Promise(r => setTimeout(r, 950))]);
+    if (state.sessionToken !== drawSession || !state.user) return;
+    if (res.status === 'success') {
+      const isNewReward = getRewardCopies(res.reward) === 0;
+      updateTokenUI(res.remainingTokens);
+      state.lastDrawnReward = res.reward;
+      state.history.unshift({
+        timestamp: res.timestamp || new Date().toISOString(),
+        email: state.user.email,
+        rewardId: res.reward.id,
+        rewardName: res.reward.name,
+        rarity: res.reward.rarity,
+        imageUrl: res.reward.imageUrl
+      });
+      const ri = state.rewards.findIndex(r => r.id === res.reward.id);
+      if (ri > -1) state.rewards[ri] = { ...state.rewards[ri], ...res.reward, unlocked: true };
+      await preloadImage(normalizeImageUrl(res.reward.imageUrl), 3500);
+      if (state.sessionToken !== drawSession || !state.user) return;
+      renderHistory(); renderRewardPool(); renderMilestones();
+      openRewardModal(res.reward, true, { isNew: isNewReward });
+    } else showToast(res.message || t('drawFailed'), true);
+  } catch (err) { showToast(t('drawError', { message: err.message }), true); }
+  finally {
+    state.isDrawing = false; cap.classList.remove('shake'); emoji.textContent = '✦';
+    resetTearStrip();
+    if (state.user && state.sessionToken === drawSession) updateTokenUI(state.user.tokens);
+  }
+}
+
+const TIER = {
+  N: { n: 6, ring: 0, rays: 0, flash: 0, holo: 0 },
+  R: { n: 12, ring: 1, rays: 0, flash: 0, holo: 0 },
+  SR: { n: 20, ring: 2, rays: .28, flash: .25, holo: 1 },
+  SSR: { n: 30, ring: 2, rays: .5, flash: .48, holo: 1, rain: 12 },
+  UR: { n: 42, ring: 3, rays: .7, flash: .72, holo: 1, rain: 20, conf: 24, shake: 1 },
+  SECRET: { n: 55, ring: 4, rays: .9, flash: .95, holo: 1, rain: 26, conf: 40, shake: 1, rainbow: 1 }
+};
+const rbColor = () => `hsl(${Math.random() * 360} 95% 68%)`;
+
+function burst(n, rainbow) {
+  if (reduceMotion) return;
+  const m = document.getElementById('rewardModal');
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'), a = Math.random() * 6.28, d = 130 + Math.random() * (140 + n * 2.2), z = 5 + Math.random() * 7;
+    s.className = 'spark';
+    s.style.cssText = `width:${z}px;height:${z}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;animation-delay:${Math.random() * .2}s` + (rainbow ? `;background:${rbColor()}` : '');
+    m.appendChild(s); setTimeout(() => s.remove(), 1400);
+  }
+}
+function shock(i) {
+  if (reduceMotion) return;
+  const s = document.createElement('span'); s.className = 'shock'; s.style.animationDelay = i * .16 + 's';
+  document.getElementById('rewardModal').appendChild(s); setTimeout(() => s.remove(), 2200);
+}
+function fall(n, up, rainbow) {
+  if (reduceMotion) return;
+  const m = document.getElementById('rewardModal');
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'), col = rainbow ? rbColor() : (up ? 'var(--c)' : ['var(--c)', '#ffd36b', '#fff'][i % 3]);
+    s.className = up ? 'ember' : 'conf';
+    s.style.cssText = `left:${Math.random() * 100}vw;background:${col};color:${col};--dx:${(Math.random() - .5) * 160}px;animation-duration:${2.2 + Math.random() * 1.8}s;animation-delay:${Math.random() * .8}s`;
+    m.appendChild(s); setTimeout(() => s.remove(), 5000);
+  }
+}
+function fxFlash(o) {
+  if (!o || reduceMotion) return;
+  const f = document.getElementById('flashFx'); f.style.setProperty('--fo', o);
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+
+function openRewardModal(reward, celebrate, details = {}) {
+  const m = getRarityMeta(reward.rarity), tier = TIER[m.code] || TIER.N;
+  const modal = document.getElementById('rewardModal');
+  document.documentElement.classList.add('effects-paused');
+  document.body.style.overflow = 'hidden';
+
+  const showRays = celebrate && tier.rays > 0;
+  modal.className = `fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden r-${m.code}${showRays ? ' has-rays' : ''}`;
+  modal.style.setProperty('--rays', showRays ? tier.rays : 0);
+
+  document.getElementById('modalTiltStage').style.transform = '';
+  document.getElementById('modalFlipInner').classList.remove('is-flipped');
+  document.getElementById('modalFrame').classList.toggle('has-holo', !!tier.holo);
+
+  const badge = document.getElementById('modalRarityBadge');
+  badge.textContent = m.label; badge.className = `chip text-xs px-3.5 py-1 r-${m.code}`;
+  document.getElementById('backRarityTag').textContent = m.short;
+
+  currentRewardView = { reward, celebrate, details };
+  renderRewardDetails(reward, celebrate, details);
+
+  const imgEl = document.getElementById('modalRewardImg');
+  const thumbUrl = normalizeImageUrl(reward.imageUrl, true);
+  const fullUrl = normalizeImageUrl(reward.imageUrl, false);
+  const previewUrl = fullUrl.includes('lh3.googleusercontent.com/d/') ? fullUrl + '=w1200' : fullUrl;
+  imgEl.src = thumbUrl;
+  if (previewUrl !== thumbUrl) {
+    const hi = new Image();
+    hi.onload = () => { if (currentRewardView?.reward === reward) imgEl.src = previewUrl; };
+    hi.src = previewUrl;
+  }
+
+  const card = document.getElementById('modalCard');
+  card.classList.remove('flipin', 'pop');
+  void card.offsetWidth;
+  card.classList.add(celebrate ? 'flipin' : 'pop');
+
+  if (!celebrate) return;
+  sfx.reveal(m.code);
+  fxFlash(tier.flash);
+  burst(tier.n, tier.rainbow);
+  for (let i = 0; i < tier.ring; i++) shock(i);
+  if (tier.rain) fall(tier.rain, true, tier.rainbow);
+  if (tier.conf) fall(tier.conf, false, tier.rainbow);
+  if (tier.shake && !reduceMotion) { modal.classList.add('quake'); setTimeout(() => modal.classList.remove('quake'), 650); }
+}
+
+function renderRewardDetails(reward, celebrate, details = {}) {
+  const m = getRarityMeta(reward.rarity);
+  document.getElementById('modalRewardName').textContent = reward.name;
+  const copies = getRewardCopies(reward);
+  const status = document.getElementById('modalRewardStatus');
+  status.textContent = celebrate ? t(details.isNew ? 'newCard' : 'duplicateCard') : t('inCollection');
+  status.classList.toggle('is-new', !!celebrate && !!details.isNew);
+  document.getElementById('modalRewardIntro').textContent = t(celebrate ? 'youReceived' : 'collectionIntro');
+  const key = celebrate ? (copies === 1 ? 'copyDrawn' : 'copiesDrawn') : (copies === 1 ? 'copyOwned' : 'copiesOwned');
+  document.getElementById('modalRewardCopies').textContent = t(key, { count: copies });
+
+  const notes = currentLanguage === 'en' ? SECRET_NOTES_EN : SECRET_NOTES_TH;
+  document.getElementById('backSecretMessage').textContent = `“${notes[m.code] || notes.N}”`;
+  const matching = state.history.filter(h => matchesReward(h, reward));
+  const firstEntry = matching[matching.length - 1];
+  document.getElementById('backCollectedStamp').textContent = firstEntry ? `♥ ${fmtTime(firstEntry.timestamp)}` : '♥ Cayla Live';
+}
+
+function toggleModalFlip() {
+  document.getElementById('modalTiltStage').style.transform = '';
+  document.getElementById('modalFlipInner').classList.toggle('is-flipped');
+}
+
+function closeRewardModal() {
+  currentRewardView = null;
+  document.documentElement.classList.remove('effects-paused');
+  document.body.style.overflow = '';
+  const m = document.getElementById('rewardModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex', 'has-rays');
+}
+function viewRewardInCollection() {
+  closeRewardModal(); state.filter = 'ALL'; renderHistory(); switchTab('history');
+}
+function previewHistory(i, openDeco = false) {
+  const h = state.history[i]; if (!h) return;
+  state.lastDrawnReward = { id: h.rewardId, name: h.rewardName, rarity: h.rarity, imageUrl: h.imageUrl };
+  if (openDeco) openDecoBooth();
+  else openRewardModal(state.lastDrawnReward, false);
+}
+
+/* ---------- TOPLOADER DECO BOOTH (CANVAS EXPORT) ---------- */
+let decoConfig = { frame: 'strawberry', sticker: 'sweet', imgObj: null };
+const DECO_FRAMES = {
+  strawberry: { bg1: '#ffe6ee', bg2: '#ffc8da', border: '#f082a5', text: '#5c2d3d' },
+  lavender: { bg1: '#efe8ff', bg2: '#d8c8ff', border: '#9c82e8', text: '#382a5c' },
+  mint: { bg1: '#e3f9f1', bg2: '#c2f0df', border: '#5dc4a1', text: '#214f40' },
+  butter: { bg1: '#fff8df', bg2: '#ffebb3', border: '#ebb446', text: '#5c4316' },
+  midnight: { bg1: '#2a2038', bg2: '#1b1426', border: '#f27ea1', text: '#ffe8f0' }
+};
+const DECO_STICKERS = {
+  sweet: ['🎀', '🌸', '💗', '✨'],
+  stream: ['🎧', '💌', '🎶', '🌟'],
+  royal: ['👑', '💎', '✨', '🦋'],
+  clean: ['✦', '♡', '✿', '✦']
+};
+
+async function openDecoBooth() {
+  if (!state.lastDrawnReward) return;
+  const modal = document.getElementById('decoModal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  const titleBadge = document.getElementById('userTitleBadge')?.textContent || 'Cayla Photo Gacha';
+  document.getElementById('decoCaptionInput').value = `${state.lastDrawnReward.name} · ${titleBadge}`;
+
+  const url = normalizeImageUrl(state.lastDrawnReward.imageUrl);
+  decoConfig.imgObj = null;
+  try {
+    const blob = await getBlob(url);
+    const objUrl = URL.createObjectURL(blob);
+    decoConfig.imgObj = await loadCanvasImg(objUrl);
+  } catch (e) {
+    try { decoConfig.imgObj = await loadCanvasImg(url); } catch (err) {}
+  }
+  renderDecoCanvas();
+}
+function loadCanvasImg(src) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = () => resolve(im);
+    im.onerror = reject;
+    im.src = src;
+  });
+}
+function closeDecoBooth() {
+  const m = document.getElementById('decoModal'); m.classList.add('hidden'); m.classList.remove('flex');
+}
+function setDecoFrame(f) { decoConfig.frame = f; renderDecoCanvas(); }
+function setDecoSticker(s) { decoConfig.sticker = s; renderDecoCanvas(); }
+
+function renderDecoCanvas() {
+  const cv = document.getElementById('decoCanvas');
+  const ctx = cv.getContext('2d');
+  const theme = DECO_FRAMES[decoConfig.frame] || DECO_FRAMES.strawberry;
+  const st = DECO_STICKERS[decoConfig.sticker] || DECO_STICKERS.sweet;
+  const reward = state.lastDrawnReward || { name: 'Cayla Card', rarity: 'SSR' };
+
+  const grad = ctx.createLinearGradient(0, 0, 600, 820);
+  grad.addColorStop(0, theme.bg1);
+  grad.addColorStop(1, theme.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 820);
+
+  ctx.strokeStyle = theme.border;
+  ctx.lineWidth = 5;
+  ctx.setLineDash([14, 10]);
+  ctx.strokeRect(22, 22, 556, 776);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(52, 62, 496, 616);
+
+  if (decoConfig.imgObj) {
+    const im = decoConfig.imgObj;
+    const scale = Math.max(476 / im.width, 596 / im.height);
+    const dw = im.width * scale, dh = im.height * scale;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(62, 72, 476, 596); ctx.clip();
+    ctx.drawImage(im, 62 + (476 - dw) / 2, 72 + (596 - dh) / 2, dw, dh);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#fcebf1';
+    ctx.fillRect(62, 72, 476, 596);
+    ctx.fillStyle = '#d96b98';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(reward.name, 300, 370);
+  }
+
+  const sheen = ctx.createLinearGradient(60, 70, 540, 660);
+  sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
+  sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
+  sheen.addColorStop(1, 'rgba(255,255,255,0.16)');
+  ctx.fillStyle = sheen;
+  ctx.fillRect(52, 62, 496, 616);
+
+  ctx.fillStyle = theme.border;
+  ctx.beginPath(); ctx.roundRect(235, 38, 130, 34, 17); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`✦ ${getRarityMeta(reward.rarity).short} ✦`, 300, 61);
+
+  ctx.font = '48px sans-serif';
+  ctx.fillText(st[0], 64, 82);
+  ctx.fillText(st[1], 536, 84);
+  ctx.fillText(st[2], 66, 676);
+  ctx.fillText(st[3], 534, 676);
+
+  const cap = document.getElementById('decoCaptionInput').value.trim() || reward.name;
+  ctx.fillStyle = theme.text;
+  ctx.font = 'bold 22px Mali, sans-serif';
+  ctx.fillText(cap, 300, 728);
+  ctx.font = '600 15px Anuphan, sans-serif';
+  ctx.globalAlpha = 0.72;
+  ctx.fillText('Cayla Photo Gacha · Live Stream Collection ♡', 300, 764);
+  ctx.globalAlpha = 1;
+}
+
+function exportDecoImage() {
+  const cv = document.getElementById('decoCanvas');
+  cv.toBlob(async blob => {
+    if (!blob) return downloadCurrentReward();
+    const fname = ((state.lastDrawnReward?.name || 'cayla-deco') + '-toploader').replace(/[^a-zA-Z0-9ก-๙_-]/g, '_');
+    if (isIOS) {
+      const file = new File([blob], `${fname}.png`, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      showSaveSheet(URL.createObjectURL(blob));
+      return;
+    }
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = `${fname}.png`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+    showToast(t('downloaded'));
+  }, 'image/png');
+}
+
+/* ---------- DOWNLOAD & IMAGE HELPERS (THUMBNAIL OPTIMIZED) ---------- */
+function normalizeImageUrl(url, mode = 'full') {
+  if (!url) return 'https://via.placeholder.com/600x800?text=No+Image';
+  const mt = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+  if (url.includes('drive.google.com') && mt && mt[1]) {
+    const size = mode === true || mode === 'thumb' ? '=w500' : mode === 'preview' ? '=w1200' : '';
+    return 'https://lh3.googleusercontent.com/d/' + mt[1] + size;
+  }
+  return url;
+}
+
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const blobCache = {};
+function getBlob(url) {
+  return blobCache[url] || (blobCache[url] = fetch(url, { mode: 'cors' })
+    .then(r => { if (!r.ok) throw new Error('fetch'); return r.blob(); })
+    .catch(e => { delete blobCache[url]; throw e; }));
+}
+function showSaveSheet(src) {
+  document.getElementById('saveImg').src = src;
+  const el = document.getElementById('saveSheet'); el.classList.remove('hidden'); el.classList.add('flex');
+}
+function closeSaveSheet() {
+  const el = document.getElementById('saveSheet'); el.classList.add('hidden'); el.classList.remove('flex');
+}
+function downloadCurrentReward() {
+  if (state.lastDrawnReward) triggerImageDownload(normalizeImageUrl(state.lastDrawnReward.imageUrl), state.lastDrawnReward.name);
+}
+function downloadFromHistory(btn) {
+  const h = state.history[Number(btn.dataset.i)];
+  if (h) triggerImageDownload(normalizeImageUrl(h.imageUrl), h.rewardName);
+}
+
+async function triggerImageDownload(url, base) {
+  const name = (base || 'gacha-reward').replace(/[^a-zA-Z0-9ก-๙_-]/g, '_');
+  showToast(t('preparingFile'));
+  try {
+    const blob = await getBlob(url);
+    const ext = (blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+    if (isIOS) {
+      const file = new File([blob], `${name}.${ext}`, { type: blob.type || 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      showSaveSheet(URL.createObjectURL(blob));
+      return;
+    }
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+    showToast(t('downloaded'));
+  } catch (e) {
+    if (isIOS) showSaveSheet(url);
+    else { window.open(url, '_blank'); showToast(t('openedPhoto')); }
+  }
+}
+
+/* ---------- ADMIN CONTROLS ---------- */
+async function adminAdjustTokens(delta) {
+  const targetEmail = document.getElementById('adminTargetEmail').value.trim().toLowerCase();
+  if (!targetEmail) return showToast(t('enterPlayerEmail'), true);
+  try {
+    const res = await callServer({ action: 'updateTokens', adminEmail: state.user.email, adminPin: state.adminPin, targetEmail, delta });
+    if (res.status === 'success') {
+      showToast(t('tokensUpdated', { email: targetEmail, count: res.user.tokens }));
+      if (targetEmail === state.user.email) updateTokenUI(res.user.tokens);
+      loadAllUsersForAdmin();
+    } else showToast(res.message || t('updateFailed'), true);
+  } catch (e) { showToast(t('connectionFailed'), true); }
+}
+function stepDelta(n) {
+  const i = document.getElementById('adminCustomDelta'); i.value = (Number(i.value) || 0) + n; i.focus();
+}
+function adminApplyCustomDelta() {
+  const v = Number(document.getElementById('adminCustomDelta').value);
+  if (!v || isNaN(v)) return showToast(t('enterAdjustment'), true);
+  adminAdjustTokens(v); document.getElementById('adminCustomDelta').value = '';
+}
+async function loadAllUsersForAdmin() {
+  const rb = document.getElementById('adminRefreshBtn'); rb.classList.add('spin');
+  try {
+    const res = await callServer({ action: 'getAllUsers', adminEmail: state.user.email, adminPin: state.adminPin });
+    if (res.status === 'success' && Array.isArray(res.users)) {
+      document.getElementById('adminUsersTableBody').innerHTML = res.users.map(u => `
+        <tr class="transition hover:black/5">
+          <td class="px-4 py-3 font-medium">${esc(u.email)}</td>
+          <td class="px-4 py-3" style="color:var(--muted)">${esc(u.name)}</td>
+          <td class="px-4 py-3"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:var(--berry-soft);color:var(--berry-dark)">${esc(u.role)}</span></td>
+          <td class="px-4 py-3 text-right font-num font-extrabold" style="color:var(--berry-dark)">${esc(u.tokens)}</td>
+          <td class="px-4 py-3 text-center"><button data-e="${esc(u.email)}" onclick="selectTargetUser(this.dataset.e)" class="btn-cream !py-1 !px-3 !text-xs">${esc(t('select'))}</button></td>
+        </tr>`).join('');
+    }
+  } catch (e) {}
+  finally { rb.classList.remove('spin'); }
+}
+function selectTargetUser(email) {
+  const i = document.getElementById('adminTargetEmail'); i.value = email; i.focus(); showToast(t('selectedPlayer', { email }));
+}
+
+/* ---------- INIT ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  updateSoundBtn();
+  initAmbientScene();
+  initBoosterInteractions();
+  applyLanguage();
+  localStorage.removeItem(STORAGE_KEY_USER);
+  localStorage.removeItem(STORAGE_KEY_PIN);
+  restoreSession();
+});
+</script>
+</body>
+</html>
